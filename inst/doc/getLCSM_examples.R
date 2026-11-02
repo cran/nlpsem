@@ -47,7 +47,7 @@ load(system.file("extdata", "getLCSM_examples.RData", package = "nlpsem"))
 #   paramOut = TRUE
 #   )
 
-## -----------------------------------------------------------------------------
+## ----fig.alt = c("Reading change from the first selected occasion over time in years from a nonparametric change-score model, with the smoothed observed change and pointwise 95 percent confidence limits.", "Reading interval-average growth rate over time in years from a nonparametric change-score model, with pointwise 95 percent confidence limits.", "Reading change from the first selected occasion over time in years from a nonparametric change-score model with time-invariant covariates, with the smoothed observed change and pointwise 95 percent confidence limits.", "Reading interval-average growth rate over time in years from a nonparametric change-score model with time-invariant covariates, with pointwise 95 percent confidence limits.")----
 getSummary(model_list = list(Read_LCSM_NonP@mxOutput, Read_LCSM_NonP_TIC@mxOutput))
 Figure1 <- getFigure(
   model = Read_LCSM_NonP@mxOutput, sub_Model = "LCSM", y_var = "R", curveFun = "NonP", 
@@ -78,7 +78,7 @@ show(Figure2)
 #   intrinsic = FALSE, records = 1:9, tries = 10, paramOut = TRUE
 #   )
 
-## -----------------------------------------------------------------------------
+## ----fig.alt = c("Reading change from the first selected occasion over time in years from a quadratic change-score model, with the smoothed observed change and pointwise 95 percent confidence limits.", "Reading interval-average growth rate over time in years from a quadratic change-score model, with pointwise 95 percent confidence limits.", "Reading change from the first selected occasion over time in years from a negative-exponential change-score model, with the smoothed observed change and pointwise 95 percent confidence limits.", "Reading interval-average growth rate over time in years from a negative-exponential change-score model, with pointwise 95 percent confidence limits.", "Reading change from the first selected occasion over time in years from a Jenss-Bayley change-score model, with the smoothed observed change and pointwise 95 percent confidence limits.", "Reading interval-average growth rate over time in years from a Jenss-Bayley change-score model, with pointwise 95 percent confidence limits.")----
 Figure3 <- getFigure(
   model = Read_LCSM_QUAD@mxOutput, sub_Model = "LCSM", y_var = "R", curveFun = "QUAD", 
   y_model = "LCSM", t_var = "T", records = 1:9, xstarts = xstarts, xlab = "Year",

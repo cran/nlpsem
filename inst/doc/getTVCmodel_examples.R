@@ -60,7 +60,7 @@ load(system.file("extdata", "getTVCmodel_examples.RData", package = "nlpsem"))
 #   tries = 10, paramOut = TRUE
 #   )
 
-## -----------------------------------------------------------------------------
+## ----fig.alt = c("Mathematics mean trajectory over years from a random-knot bilinear spline growth model with a direct time-varying covariate, comparing the fitted mean and smoothed observed mean with pointwise 95 percent confidence limits.", "Mathematics mean trajectory over years from a random-knot bilinear spline growth model with interval-slope covariate decomposition, comparing the fitted mean and smoothed observed mean with pointwise 95 percent confidence limits.")----
 getEstimateStats(est_in = Math_TVCslp_BLS_f@Estimates, CI_type = "Wald")
 Figure1 <- getFigure(
   model = Math_TVC_BLS_f@mxOutput, sub_Model = "TVC", y_var = "M", curveFun = "BLS", 
@@ -92,7 +92,7 @@ show(Figure2)
 #   records = 1:9, y_model = "LGCM", TVC = "R", decompose = 3, growth_TIC = "ex1",
 #   tries = 10, paramOut = TRUE)
 
-## -----------------------------------------------------------------------------
+## ----fig.alt = c("Mathematics mean trajectory over years from a fixed-knot bilinear spline growth model with interval-slope covariate decomposition, comparing the fitted mean and smoothed observed mean with pointwise 95 percent confidence limits.", "Mathematics mean trajectory over years from a fixed-knot bilinear spline growth model with interval-change covariate decomposition, comparing the fitted mean and smoothed observed mean with pointwise 95 percent confidence limits.", "Mathematics mean trajectory over years from a fixed-knot bilinear spline growth model with change-from-baseline covariate decomposition, comparing the fitted mean and smoothed observed mean with pointwise 95 percent confidence limits.")----
 Figure3 <- getFigure(
   model = Math_TVCslp_BLS_r@mxOutput, sub_Model = "TVC", y_var = "M", curveFun = "BLS", 
   y_model = "LGCM", t_var = "T", records = 1:9, xstarts = xstarts, xlab = "Year",
@@ -111,4 +111,7 @@ Figure5 <- getFigure(
   outcome = "Mathematics"
 )
 show(Figure5)
+
+## ----change-diagnostics-------------------------------------------------------
+getDiagnostics(Math_TVCchgBL_BLS_r)$issues
 

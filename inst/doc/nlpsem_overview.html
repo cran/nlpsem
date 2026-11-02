@@ -362,8 +362,8 @@ time-invariant covariates (TICs) and time-varying covariates (TVCs). Key
 functions: <code>getLGCM()</code>, <code>getLCSM()</code>,
 <code>getTVCmodel()</code>.</p></li>
 <li><p><strong>Multivariate longitudinal processes</strong> – Models
-that assess the correlation or causation between multiple longitudinal
-variables. Key functions: <code>getMGM()</code>,
+that assess the associations and directional relationships between
+multiple longitudinal variables. Key functions: <code>getMGM()</code>,
 <code>getMediation()</code>.</p></li>
 <li><p><strong>Multiple-group models</strong> – Extensions of scenarios
 1 and 2 that evaluate differences among manifested groups. Key function:
@@ -517,8 +517,9 @@ with 95% confidence intervals:</p>
 <ul>
 <li><code>getLRT()</code>: Perform a likelihood ratio test to compare
 nested models (e.g., fixed vs. random knot).</li>
-<li><code>getIndFS()</code>: Obtain individual factor scores from a
-fitted model.</li>
+<li><code>getIndFS()</code>: Obtain factor scores from a single
+RAM/LISREL model; mixture and multiple-group parent objects are
+unsupported.</li>
 <li><code>getPosterior()</code>: Compute posterior class probabilities
 for mixture models.</li>
 <li><code>getLatentKappa()</code>: Calculate Cohen’s kappa for agreement

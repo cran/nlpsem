@@ -53,7 +53,7 @@ load(system.file("extdata", "getMIX_examples.RData", package = "nlpsem"))
 #   t_var = "T", records = 1:9, curveFun = "BLS", intrinsic = FALSE, tries = 10
 # )
 
-## -----------------------------------------------------------------------------
+## ----fig.alt = c("Mathematics mean trajectory over months from a one-class bilinear spline growth model, comparing the fitted mean and smoothed observed mean with pointwise 95 percent confidence limits.", "Mathematics mean trajectory over months from a two-class bilinear spline growth model, comparing the fitted mean and smoothed observed mean with pointwise 95 percent confidence limits.", "Mathematics mean trajectory over months from a three-class bilinear spline growth model, comparing the fitted mean and smoothed observed mean with pointwise 95 percent confidence limits.")----
 Figure1 <- getFigure(
   model = Math_BLS_LGCM1@mxOutput, nClass = NULL, cluster_TIC = NULL, sub_Model = "LGCM",
   y_var = "M", curveFun = "BLS", y_model = "LGCM", t_var = "T", records = 1:9,
@@ -87,7 +87,7 @@ getSummary(model_list = list(Math_BLS_LGCM1@mxOutput, Math_BLS_LGCM2@mxOutput, M
 #   y_model = "LGCM", tries = 10, paramOut = TRUE
 #   )
 
-## -----------------------------------------------------------------------------
+## ----fig.alt = c("Reading mean trajectory over months from a three-class bivariate bilinear spline growth model, comparing the fitted mean and smoothed observed mean with pointwise 95 percent confidence limits.", "Mathematics mean trajectory over months from a three-class bivariate bilinear spline growth model, comparing the fitted mean and smoothed observed mean with pointwise 95 percent confidence limits.")----
 Figure4 <- getFigure(
   model = RM_BLS_PLGCM3@mxOutput, nClass = 3, cluster_TIC = c("gx1", "gx2"), 
   sub_Model = "MGM", y_var = c("R", "M"), curveFun = "BLS", y_model = "LGCM",

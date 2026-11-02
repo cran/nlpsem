@@ -38,7 +38,7 @@ load(system.file("extdata", "getMGM_examples.RData", package = "nlpsem"))
 #   tries = 10, paramOut = TRUE
 #   )
 
-## -----------------------------------------------------------------------------
+## ----fig.alt = c("Reading mean trajectory over months from a bivariate bilinear spline growth model with fixed knots, comparing the fitted mean and smoothed observed mean with pointwise 95 percent confidence limits.", "Mathematics mean trajectory over months from a bivariate bilinear spline growth model with fixed knots, comparing the fitted mean and smoothed observed mean with pointwise 95 percent confidence limits.")----
 Figure1 <- getFigure(
   model = RM_PLGCM.r@mxOutput, sub_Model = "MGM", y_var = c("R", "M"), curveFun = "BLS", 
   y_model = "LGCM", t_var = c("T", "T"), records = list(1:9, 1:9), xstarts = xstarts, 
@@ -53,7 +53,7 @@ show(Figure1)
 #   tries = 10, paramOut = TRUE
 #   )
 
-## -----------------------------------------------------------------------------
+## ----fig.alt = c("Reading mean trajectory over months from a bivariate bilinear spline growth model with random knots, comparing the fitted mean and smoothed observed mean with pointwise 95 percent confidence limits.", "Mathematics mean trajectory over months from a bivariate bilinear spline growth model with random knots, comparing the fitted mean and smoothed observed mean with pointwise 95 percent confidence limits.")----
 Figure2 <- getFigure(
   model = RM_PLGCM.f@mxOutput, sub_Model = "MGM", y_var = c("R", "M"), curveFun = "BLS", 
   y_model = "LGCM", t_var = c("T", "T"), records = list(1:9, 1:9), xstarts = xstarts, 

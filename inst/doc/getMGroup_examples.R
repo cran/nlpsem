@@ -42,7 +42,7 @@ load(system.file("extdata", "getMGroup_examples.RData", package = "nlpsem"))
 #   records = 1:9, curveFun = "BLS", intrinsic = TRUE, tries = 20
 # )
 
-## -----------------------------------------------------------------------------
+## ----fig.alt = "Mathematics mean trajectory over months from a bilinear spline growth model, with separate curves for the two SEX groups, comparing the fitted mean and smoothed observed mean with pointwise 95 percent confidence limits."----
 Figure1 <- getFigure(
   model = MGroup_Math_BLS_LGCM_f@mxOutput, nClass = 2, cluster_TIC = NULL, grp_var = "SEX",
   sub_Model = "LGCM", y_var = "M", curveFun = "BLS", y_model = "LGCM", t_var = "T",

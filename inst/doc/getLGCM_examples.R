@@ -57,7 +57,7 @@ getLRT(
 #   tries = 10, paramOut = TRUE
 #   )
 
-## -----------------------------------------------------------------------------
+## ----fig.alt = "Mathematics mean trajectory over months from a bilinear spline growth model with a random knot and time-invariant covariates, comparing the fitted mean and smoothed observed mean with pointwise 95 percent confidence limits."----
 Math_LGCM_TIC_BLS_f@Estimates
 Figure1 <- getFigure(
   model = Math_LGCM_TIC_BLS_f@mxOutput, nClass = NULL, cluster_TIC = NULL, sub_Model = "LGCM",

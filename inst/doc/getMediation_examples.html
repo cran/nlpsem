@@ -342,6 +342,21 @@ Models</h1>
 
 
 
+<p>The saved examples below were generated with nlpsem 1.0.0.9006;
+<code>extdata/REGENERATED.txt</code> records the versions and how the
+fits compare with the previous ones. They were fitted before version
+1.0.0 changed the starting values of the mediation disturbance
+covariances: with the 1.0.0 starts, the call in Example 1 reaches the
+same likelihood and estimates (two standard errors differ), and the call
+in Example 2 reaches the same likelihood (within 0.002) at a point where
+the numerical Hessian is indefinite and three standard errors are
+unavailable, so <code>getMediation()</code> issues its diagnostics
+warning (<code>REGENERATED.txt</code> gives the details). Rendering this
+guide does not refit its disabled model-fitting chunks. Refit with the
+current version for a new analysis, use <code>getDiagnostics()</code> to
+check admissibility and uncertainty, and compare multiple starts for
+difficult nonlinear or mixture models. These examples are not evidence
+of numerical qualification.</p>
 <div id="load-nlpsem-package-dependent-packages-and-set-csolnp-as-the-optimizer" class="section level2">
 <h2>Load nlpsem package, dependent packages and set CSOLNP as the
 optimizer</h2>
@@ -384,59 +399,59 @@ through the development of reading ability.</h2>
 <span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>  <span class="at">paramOut =</span> <span class="cn">TRUE</span></span>
 <span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a>  )</span></code></pre></div>
 <div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>Med2_LGCM_BLS<span class="sc">@</span>Estimates</span>
-<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="co">#&gt;           Name Estimate      SE</span></span>
-<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="co">#&gt; 1          muX   0.0000  0.0447</span></span>
-<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="co">#&gt; 2        phi11   0.9980  0.0631</span></span>
-<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="co">#&gt; 3      alphaM1   2.1134  0.0246</span></span>
-<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="co">#&gt; 4      alphaMr 111.8317  0.7842</span></span>
-<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="co">#&gt; 5      alphaM2   0.6878  0.0134</span></span>
-<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a><span class="co">#&gt; 6         mugM  26.3109  0.2454</span></span>
-<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="co">#&gt; 7    psiM1M1_r   0.1935  0.0174</span></span>
-<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a><span class="co">#&gt; 8    psiM1Mr_r   4.6659  0.4389</span></span>
-<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a><span class="co">#&gt; 9    psiM1M2_r  -0.0278  0.0067</span></span>
-<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a><span class="co">#&gt; 10   psiMrMr_r 226.5193 15.3972</span></span>
-<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a><span class="co">#&gt; 11   psiMrM2_r  -1.9010  0.2155</span></span>
-<span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a><span class="co">#&gt; 12   psiM2M2_r   0.0341  0.0045</span></span>
-<span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a><span class="co">#&gt; 13     alphaY1   0.9622  0.0709</span></span>
-<span id="cb5-16"><a href="#cb5-16" tabindex="-1"></a><span class="co">#&gt; 14     alphaYr  19.0892  3.2258</span></span>
-<span id="cb5-17"><a href="#cb5-17" tabindex="-1"></a><span class="co">#&gt; 15     alphaY2   0.3801  0.2509</span></span>
-<span id="cb5-18"><a href="#cb5-18" tabindex="-1"></a><span class="co">#&gt; 16        mugY  34.7040  0.3577</span></span>
-<span id="cb5-19"><a href="#cb5-19" tabindex="-1"></a><span class="co">#&gt; 17   psiY1Y1_r   0.0553  0.0062</span></span>
-<span id="cb5-20"><a href="#cb5-20" tabindex="-1"></a><span class="co">#&gt; 18   psiY1Yr_r   1.7819  0.1934</span></span>
-<span id="cb5-21"><a href="#cb5-21" tabindex="-1"></a><span class="co">#&gt; 19   psiY1Y2_r  -0.0078  0.0043</span></span>
-<span id="cb5-22"><a href="#cb5-22" tabindex="-1"></a><span class="co">#&gt; 20   psiYrYr_r 104.2732  7.9560</span></span>
-<span id="cb5-23"><a href="#cb5-23" tabindex="-1"></a><span class="co">#&gt; 21   psiYrY2_r  -0.7596  0.1582</span></span>
-<span id="cb5-24"><a href="#cb5-24" tabindex="-1"></a><span class="co">#&gt; 22   psiY2Y2_r   0.0235  0.0052</span></span>
-<span id="cb5-25"><a href="#cb5-25" tabindex="-1"></a><span class="co">#&gt; 23      betaM1   0.0623  0.0231</span></span>
-<span id="cb5-26"><a href="#cb5-26" tabindex="-1"></a><span class="co">#&gt; 24      betaMr   5.5473  0.6952</span></span>
-<span id="cb5-27"><a href="#cb5-27" tabindex="-1"></a><span class="co">#&gt; 25      betaM2  -0.0468  0.0118</span></span>
-<span id="cb5-28"><a href="#cb5-28" tabindex="-1"></a><span class="co">#&gt; 26      betaY1   0.0149  0.0139</span></span>
-<span id="cb5-29"><a href="#cb5-29" tabindex="-1"></a><span class="co">#&gt; 27      betaYr   1.2908  0.5110</span></span>
-<span id="cb5-30"><a href="#cb5-30" tabindex="-1"></a><span class="co">#&gt; 28      betaY2  -0.0212  0.0135</span></span>
-<span id="cb5-31"><a href="#cb5-31" tabindex="-1"></a><span class="co">#&gt; 29    betaM1Y1   0.3807  0.0331</span></span>
-<span id="cb5-32"><a href="#cb5-32" tabindex="-1"></a><span class="co">#&gt; 30    betaM1Yr   0.1190  1.1165</span></span>
-<span id="cb5-33"><a href="#cb5-33" tabindex="-1"></a><span class="co">#&gt; 31    betaM1Y2   0.0548  0.0517</span></span>
-<span id="cb5-34"><a href="#cb5-34" tabindex="-1"></a><span class="co">#&gt; 32    betaMrYr   0.7278  0.0317</span></span>
-<span id="cb5-35"><a href="#cb5-35" tabindex="-1"></a><span class="co">#&gt; 33    betaMrY2  -0.0012  0.0021</span></span>
-<span id="cb5-36"><a href="#cb5-36" tabindex="-1"></a><span class="co">#&gt; 34    betaM2Y2   0.4811  0.1482</span></span>
-<span id="cb5-37"><a href="#cb5-37" tabindex="-1"></a><span class="co">#&gt; 35     muetaM1   2.1134  0.0247</span></span>
-<span id="cb5-38"><a href="#cb5-38" tabindex="-1"></a><span class="co">#&gt; 36     muetaMr 111.8317  0.8224</span></span>
-<span id="cb5-39"><a href="#cb5-39" tabindex="-1"></a><span class="co">#&gt; 37     muetaM2   0.6878  0.0136</span></span>
-<span id="cb5-40"><a href="#cb5-40" tabindex="-1"></a><span class="co">#&gt; 38     muetaY1   1.7667  0.0166</span></span>
-<span id="cb5-41"><a href="#cb5-41" tabindex="-1"></a><span class="co">#&gt; 39     muetaYr 100.7284  0.8924</span></span>
-<span id="cb5-42"><a href="#cb5-42" tabindex="-1"></a><span class="co">#&gt; 40     muetaY2   0.6942  0.0172</span></span>
-<span id="cb5-43"><a href="#cb5-43" tabindex="-1"></a><span class="co">#&gt; 41  Mediator11   0.0237  0.0090</span></span>
-<span id="cb5-44"><a href="#cb5-44" tabindex="-1"></a><span class="co">#&gt; 42  Mediator1r   0.0074  0.0697</span></span>
-<span id="cb5-45"><a href="#cb5-45" tabindex="-1"></a><span class="co">#&gt; 43  Mediator12   0.0034  0.0035</span></span>
-<span id="cb5-46"><a href="#cb5-46" tabindex="-1"></a><span class="co">#&gt; 44  Mediatorrr   4.0371  0.5296</span></span>
-<span id="cb5-47"><a href="#cb5-47" tabindex="-1"></a><span class="co">#&gt; 45  Mediatorr2  -0.0066  0.0114</span></span>
-<span id="cb5-48"><a href="#cb5-48" tabindex="-1"></a><span class="co">#&gt; 46  Mediator22  -0.0225  0.0089</span></span>
-<span id="cb5-49"><a href="#cb5-49" tabindex="-1"></a><span class="co">#&gt; 47      total1   0.0386  0.0156</span></span>
-<span id="cb5-50"><a href="#cb5-50" tabindex="-1"></a><span class="co">#&gt; 48      totalr   5.3353  0.6929</span></span>
-<span id="cb5-51"><a href="#cb5-51" tabindex="-1"></a><span class="co">#&gt; 49      total2  -0.0469  0.0133</span></span>
-<span id="cb5-52"><a href="#cb5-52" tabindex="-1"></a><span class="co">#&gt; 50  residualsM  33.8854  0.8728</span></span>
-<span id="cb5-53"><a href="#cb5-53" tabindex="-1"></a><span class="co">#&gt; 51  residualsY  40.5666  1.0616</span></span>
-<span id="cb5-54"><a href="#cb5-54" tabindex="-1"></a><span class="co">#&gt; 52 residualsYM   6.9267  0.6893</span></span></code></pre></div>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="co">#&gt;           Name      Estimate           SE</span></span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="co">#&gt; 1          muX -9.766730e-07  0.044659486</span></span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="co">#&gt; 2        phi11  9.979963e-01  0.063067601</span></span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="co">#&gt; 3      alphaM1  2.113366e+00  0.024554115</span></span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="co">#&gt; 4      alphaMr  1.118319e+02  0.784214604</span></span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="co">#&gt; 5      alphaM2  6.877808e-01  0.013437127</span></span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a><span class="co">#&gt; 6         mugM  2.631100e+01  0.245362966</span></span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="co">#&gt; 7    psiM1M1_r  1.934541e-01  0.017323928</span></span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a><span class="co">#&gt; 8    psiM1Mr_r  4.666079e+00  0.438319029</span></span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a><span class="co">#&gt; 9    psiM1M2_r -2.783156e-02  0.006671825</span></span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a><span class="co">#&gt; 10   psiMrMr_r  2.265280e+02 15.395502683</span></span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a><span class="co">#&gt; 11   psiMrM2_r -1.901147e+00  0.215336019</span></span>
+<span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a><span class="co">#&gt; 12   psiM2M2_r  3.411786e-02  0.004499099</span></span>
+<span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a><span class="co">#&gt; 13     alphaY1  9.622089e-01  0.069729726</span></span>
+<span id="cb5-16"><a href="#cb5-16" tabindex="-1"></a><span class="co">#&gt; 14     alphaYr  1.909048e+01  3.236828680</span></span>
+<span id="cb5-17"><a href="#cb5-17" tabindex="-1"></a><span class="co">#&gt; 15     alphaY2  3.802183e-01  0.246286374</span></span>
+<span id="cb5-18"><a href="#cb5-18" tabindex="-1"></a><span class="co">#&gt; 16        mugY  3.470409e+01  0.357646351</span></span>
+<span id="cb5-19"><a href="#cb5-19" tabindex="-1"></a><span class="co">#&gt; 17   psiY1Y1_r  5.530097e-02  0.006237888</span></span>
+<span id="cb5-20"><a href="#cb5-20" tabindex="-1"></a><span class="co">#&gt; 18   psiY1Yr_r  1.781942e+00  0.193468737</span></span>
+<span id="cb5-21"><a href="#cb5-21" tabindex="-1"></a><span class="co">#&gt; 19   psiY1Y2_r -7.780311e-03  0.004304679</span></span>
+<span id="cb5-22"><a href="#cb5-22" tabindex="-1"></a><span class="co">#&gt; 20   psiYrYr_r  1.042739e+02  7.965204224</span></span>
+<span id="cb5-23"><a href="#cb5-23" tabindex="-1"></a><span class="co">#&gt; 21   psiYrY2_r -7.595604e-01  0.158619576</span></span>
+<span id="cb5-24"><a href="#cb5-24" tabindex="-1"></a><span class="co">#&gt; 22   psiY2Y2_r  2.345405e-02  0.005214946</span></span>
+<span id="cb5-25"><a href="#cb5-25" tabindex="-1"></a><span class="co">#&gt; 23      betaM1  6.230425e-02  0.023133622</span></span>
+<span id="cb5-26"><a href="#cb5-26" tabindex="-1"></a><span class="co">#&gt; 24      betaMr  5.547168e+00  0.696475411</span></span>
+<span id="cb5-27"><a href="#cb5-27" tabindex="-1"></a><span class="co">#&gt; 25      betaM2 -4.682207e-02  0.011808537</span></span>
+<span id="cb5-28"><a href="#cb5-28" tabindex="-1"></a><span class="co">#&gt; 26      betaY1  1.489821e-02  0.013892988</span></span>
+<span id="cb5-29"><a href="#cb5-29" tabindex="-1"></a><span class="co">#&gt; 27      betaYr  1.290969e+00  0.513871285</span></span>
+<span id="cb5-30"><a href="#cb5-30" tabindex="-1"></a><span class="co">#&gt; 28      betaY2 -2.123731e-02  0.013500876</span></span>
+<span id="cb5-31"><a href="#cb5-31" tabindex="-1"></a><span class="co">#&gt; 29    betaM1Y1  3.806581e-01  0.032538416</span></span>
+<span id="cb5-32"><a href="#cb5-32" tabindex="-1"></a><span class="co">#&gt; 30    betaM1Yr  1.190299e-01  1.068731861</span></span>
+<span id="cb5-33"><a href="#cb5-33" tabindex="-1"></a><span class="co">#&gt; 31    betaM1Y2  5.478122e-02  0.051268165</span></span>
+<span id="cb5-34"><a href="#cb5-34" tabindex="-1"></a><span class="co">#&gt; 32    betaMrYr  7.277567e-01  0.031683011</span></span>
+<span id="cb5-35"><a href="#cb5-35" tabindex="-1"></a><span class="co">#&gt; 33    betaMrY2 -1.186216e-03  0.002022615</span></span>
+<span id="cb5-36"><a href="#cb5-36" tabindex="-1"></a><span class="co">#&gt; 34    betaM2Y2  4.811030e-01  0.145087825</span></span>
+<span id="cb5-37"><a href="#cb5-37" tabindex="-1"></a><span class="co">#&gt; 35     muetaM1  2.113366e+00  0.024711733</span></span>
+<span id="cb5-38"><a href="#cb5-38" tabindex="-1"></a><span class="co">#&gt; 36     muetaMr  1.118319e+02  0.822427702</span></span>
+<span id="cb5-39"><a href="#cb5-39" tabindex="-1"></a><span class="co">#&gt; 37     muetaM2  6.877809e-01  0.013598794</span></span>
+<span id="cb5-40"><a href="#cb5-40" tabindex="-1"></a><span class="co">#&gt; 38     muetaY1  1.766679e+00  0.016564995</span></span>
+<span id="cb5-41"><a href="#cb5-41" tabindex="-1"></a><span class="co">#&gt; 39     muetaYr  1.007285e+02  0.892430066</span></span>
+<span id="cb5-42"><a href="#cb5-42" tabindex="-1"></a><span class="co">#&gt; 40     muetaY2  6.942276e-01  0.017178274</span></span>
+<span id="cb5-43"><a href="#cb5-43" tabindex="-1"></a><span class="co">#&gt; 41  Mediator11  2.371662e-02  0.009033392</span></span>
+<span id="cb5-44"><a href="#cb5-44" tabindex="-1"></a><span class="co">#&gt; 42  Mediator1r  7.416069e-03  0.066695659</span></span>
+<span id="cb5-45"><a href="#cb5-45" tabindex="-1"></a><span class="co">#&gt; 43  Mediator12  3.413103e-03  0.003430562</span></span>
+<span id="cb5-46"><a href="#cb5-46" tabindex="-1"></a><span class="co">#&gt; 44  Mediatorrr  4.036989e+00  0.533312095</span></span>
+<span id="cb5-47"><a href="#cb5-47" tabindex="-1"></a><span class="co">#&gt; 45  Mediatorr2 -6.580142e-03  0.011246982</span></span>
+<span id="cb5-48"><a href="#cb5-48" tabindex="-1"></a><span class="co">#&gt; 46  Mediator22 -2.252624e-02  0.008864215</span></span>
+<span id="cb5-49"><a href="#cb5-49" tabindex="-1"></a><span class="co">#&gt; 47      total1  3.861483e-02  0.015576519</span></span>
+<span id="cb5-50"><a href="#cb5-50" tabindex="-1"></a><span class="co">#&gt; 48      totalr  5.335374e+00  0.692138153</span></span>
+<span id="cb5-51"><a href="#cb5-51" tabindex="-1"></a><span class="co">#&gt; 49      total2 -4.693059e-02  0.013298078</span></span>
+<span id="cb5-52"><a href="#cb5-52" tabindex="-1"></a><span class="co">#&gt; 50  residualsM  3.388571e+01  0.872610790</span></span>
+<span id="cb5-53"><a href="#cb5-53" tabindex="-1"></a><span class="co">#&gt; 51  residualsY  4.056665e+01  1.061976733</span></span>
+<span id="cb5-54"><a href="#cb5-54" tabindex="-1"></a><span class="co">#&gt; 52 residualsYM  6.926780e+00  0.686052327</span></span></code></pre></div>
 </div>
 <div id="example-2-fit-longitudinal-mediation-model-with-a-bilinear-spline-functional-form-to-assess-how-the-development-of-reading-ability-influences-the-development-of-science-ability-mediated-through-the-development-of-mathematics-ability." class="section level2">
 <h2>Example 2: Fit longitudinal mediation model with a bilinear spline
@@ -450,83 +465,83 @@ development of mathematics ability.</h2>
 <span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>  <span class="at">tries =</span> <span class="dv">10</span>, <span class="at">paramOut =</span> <span class="cn">TRUE</span></span>
 <span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>  )</span></code></pre></div>
 <div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>Med3_LGCM_BLS<span class="sc">@</span>Estimates</span>
-<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="co">#&gt;           Name Estimate      SE</span></span>
-<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="co">#&gt; 1      muetaX1   2.1135  0.0245</span></span>
-<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co">#&gt; 2      muetaXr 111.8436  0.8255</span></span>
-<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co">#&gt; 3      muetaX2   0.6874  0.0135</span></span>
-<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="co">#&gt; 4         mugX  26.3153  0.2468</span></span>
-<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co">#&gt; 5      psiX1X1   0.1898  0.0173</span></span>
-<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="co">#&gt; 6      psiX1Xr   5.0493  0.4663</span></span>
-<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a><span class="co">#&gt; 7      psiX1X2  -0.0275  0.0066</span></span>
-<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="co">#&gt; 8      psiXrXr 259.0545 17.4584</span></span>
-<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a><span class="co">#&gt; 9      psiXrX2  -2.1598  0.2300</span></span>
-<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a><span class="co">#&gt; 10     psiX2X2   0.0341  0.0045</span></span>
-<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a><span class="co">#&gt; 11     alphaM1   0.9252  0.0697</span></span>
-<span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a><span class="co">#&gt; 12     alphaMr  15.9487  3.0876</span></span>
-<span id="cb7-15"><a href="#cb7-15" tabindex="-1"></a><span class="co">#&gt; 13     alphaM2   0.4583  0.2769</span></span>
-<span id="cb7-16"><a href="#cb7-16" tabindex="-1"></a><span class="co">#&gt; 14        mugM  34.6341  0.3576</span></span>
-<span id="cb7-17"><a href="#cb7-17" tabindex="-1"></a><span class="co">#&gt; 15   psiM1M1_r   0.0544  0.0062</span></span>
-<span id="cb7-18"><a href="#cb7-18" tabindex="-1"></a><span class="co">#&gt; 16   psiM1Mr_r   1.7668  0.1939</span></span>
-<span id="cb7-19"><a href="#cb7-19" tabindex="-1"></a><span class="co">#&gt; 17   psiM1M2_r  -0.0073  0.0042</span></span>
-<span id="cb7-20"><a href="#cb7-20" tabindex="-1"></a><span class="co">#&gt; 18   psiMrMr_r 104.5010  8.0399</span></span>
-<span id="cb7-21"><a href="#cb7-21" tabindex="-1"></a><span class="co">#&gt; 19   psiMrM2_r  -0.7657  0.1579</span></span>
-<span id="cb7-22"><a href="#cb7-22" tabindex="-1"></a><span class="co">#&gt; 20   psiM2M2_r   0.0233  0.0052</span></span>
-<span id="cb7-23"><a href="#cb7-23" tabindex="-1"></a><span class="co">#&gt; 21     alphaY1   0.0431  0.0747</span></span>
-<span id="cb7-24"><a href="#cb7-24" tabindex="-1"></a><span class="co">#&gt; 22     alphaYr   0.5918  2.1485</span></span>
-<span id="cb7-25"><a href="#cb7-25" tabindex="-1"></a><span class="co">#&gt; 23     alphaY2  -1.1502  0.3345</span></span>
-<span id="cb7-26"><a href="#cb7-26" tabindex="-1"></a><span class="co">#&gt; 24        mugY  33.6802  1.0099</span></span>
-<span id="cb7-27"><a href="#cb7-27" tabindex="-1"></a><span class="co">#&gt; 25   psiY1Y1_r   0.0195  0.0041</span></span>
-<span id="cb7-28"><a href="#cb7-28" tabindex="-1"></a><span class="co">#&gt; 26   psiY1Yr_r   0.5091  0.0944</span></span>
-<span id="cb7-29"><a href="#cb7-29" tabindex="-1"></a><span class="co">#&gt; 27   psiY1Y2_r  -0.0010  0.0028</span></span>
-<span id="cb7-30"><a href="#cb7-30" tabindex="-1"></a><span class="co">#&gt; 28   psiYrYr_r  36.6551  3.2108</span></span>
-<span id="cb7-31"><a href="#cb7-31" tabindex="-1"></a><span class="co">#&gt; 29   psiYrY2_r  -0.3655  0.0832</span></span>
-<span id="cb7-32"><a href="#cb7-32" tabindex="-1"></a><span class="co">#&gt; 30   psiY2Y2_r   0.0079  0.0043</span></span>
-<span id="cb7-33"><a href="#cb7-33" tabindex="-1"></a><span class="co">#&gt; 31    betaX1Y1   0.3986  0.0326</span></span>
-<span id="cb7-34"><a href="#cb7-34" tabindex="-1"></a><span class="co">#&gt; 32    betaX1Yr   0.6660  1.0019</span></span>
-<span id="cb7-35"><a href="#cb7-35" tabindex="-1"></a><span class="co">#&gt; 33    betaX1Y2   0.0654  0.0583</span></span>
-<span id="cb7-36"><a href="#cb7-36" tabindex="-1"></a><span class="co">#&gt; 34    betaXrYr   0.7446  0.0298</span></span>
-<span id="cb7-37"><a href="#cb7-37" tabindex="-1"></a><span class="co">#&gt; 35    betaXrY2  -0.0020  0.0023</span></span>
-<span id="cb7-38"><a href="#cb7-38" tabindex="-1"></a><span class="co">#&gt; 36    betaX2Y2   0.4755  0.1681</span></span>
-<span id="cb7-39"><a href="#cb7-39" tabindex="-1"></a><span class="co">#&gt; 37    betaX1M1   0.1541  0.0383</span></span>
-<span id="cb7-40"><a href="#cb7-40" tabindex="-1"></a><span class="co">#&gt; 38    betaX1Mr   4.4464  1.4646</span></span>
-<span id="cb7-41"><a href="#cb7-41" tabindex="-1"></a><span class="co">#&gt; 39    betaX1M2  -0.2000  0.0787</span></span>
-<span id="cb7-42"><a href="#cb7-42" tabindex="-1"></a><span class="co">#&gt; 40    betaXrMr   0.1961  0.0379</span></span>
-<span id="cb7-43"><a href="#cb7-43" tabindex="-1"></a><span class="co">#&gt; 41    betaXrM2   0.0090  0.0032</span></span>
-<span id="cb7-44"><a href="#cb7-44" tabindex="-1"></a><span class="co">#&gt; 42    betaX2M2   0.8532  0.2130</span></span>
-<span id="cb7-45"><a href="#cb7-45" tabindex="-1"></a><span class="co">#&gt; 43    betaM1Y1   0.2719  0.0591</span></span>
-<span id="cb7-46"><a href="#cb7-46" tabindex="-1"></a><span class="co">#&gt; 44    betaM1Yr  -2.6166  2.1636</span></span>
-<span id="cb7-47"><a href="#cb7-47" tabindex="-1"></a><span class="co">#&gt; 45    betaM1Y2   0.0091  0.0994</span></span>
-<span id="cb7-48"><a href="#cb7-48" tabindex="-1"></a><span class="co">#&gt; 46    betaMrYr   0.2926  0.0389</span></span>
-<span id="cb7-49"><a href="#cb7-49" tabindex="-1"></a><span class="co">#&gt; 47    betaMrY2   0.0028  0.0025</span></span>
-<span id="cb7-50"><a href="#cb7-50" tabindex="-1"></a><span class="co">#&gt; 48    betaM2Y2   0.3738  0.1624</span></span>
-<span id="cb7-51"><a href="#cb7-51" tabindex="-1"></a><span class="co">#&gt; 49     muetaM1   1.7676  0.0165</span></span>
-<span id="cb7-52"><a href="#cb7-52" tabindex="-1"></a><span class="co">#&gt; 50     muetaMr 100.6303  0.8931</span></span>
-<span id="cb7-53"><a href="#cb7-53" tabindex="-1"></a><span class="co">#&gt; 51     muetaM2   0.6963  0.0171</span></span>
-<span id="cb7-54"><a href="#cb7-54" tabindex="-1"></a><span class="co">#&gt; 52     muetaY1   0.8493  0.0131</span></span>
-<span id="cb7-55"><a href="#cb7-55" tabindex="-1"></a><span class="co">#&gt; 53     muetaYr  56.7451  0.9076</span></span>
-<span id="cb7-56"><a href="#cb7-56" tabindex="-1"></a><span class="co">#&gt; 54     muetaY2   0.5806  0.0130</span></span>
-<span id="cb7-57"><a href="#cb7-57" tabindex="-1"></a><span class="co">#&gt; 55 mediator111   0.1084  0.0247</span></span>
-<span id="cb7-58"><a href="#cb7-58" tabindex="-1"></a><span class="co">#&gt; 56 mediator11r  -1.0430  0.8738</span></span>
-<span id="cb7-59"><a href="#cb7-59" tabindex="-1"></a><span class="co">#&gt; 57 mediator112   0.0036  0.0396</span></span>
-<span id="cb7-60"><a href="#cb7-60" tabindex="-1"></a><span class="co">#&gt; 58 mediator1rr   0.1949  0.2945</span></span>
-<span id="cb7-61"><a href="#cb7-61" tabindex="-1"></a><span class="co">#&gt; 59 mediator1r2   0.0019  0.0033</span></span>
-<span id="cb7-62"><a href="#cb7-62" tabindex="-1"></a><span class="co">#&gt; 60 mediator122   0.0244  0.0275</span></span>
-<span id="cb7-63"><a href="#cb7-63" tabindex="-1"></a><span class="co">#&gt; 61 mediatorrrr   0.2179  0.0302</span></span>
-<span id="cb7-64"><a href="#cb7-64" tabindex="-1"></a><span class="co">#&gt; 62 mediatorrr2   0.0021  0.0018</span></span>
-<span id="cb7-65"><a href="#cb7-65" tabindex="-1"></a><span class="co">#&gt; 63 mediatorr22  -0.0008  0.0011</span></span>
-<span id="cb7-66"><a href="#cb7-66" tabindex="-1"></a><span class="co">#&gt; 64 mediator222   0.1777  0.0712</span></span>
-<span id="cb7-67"><a href="#cb7-67" tabindex="-1"></a><span class="co">#&gt; 65     total11   0.2624  0.0287</span></span>
-<span id="cb7-68"><a href="#cb7-68" tabindex="-1"></a><span class="co">#&gt; 66     total1r   3.5983  1.1783</span></span>
-<span id="cb7-69"><a href="#cb7-69" tabindex="-1"></a><span class="co">#&gt; 67     total12  -0.1700  0.0690</span></span>
-<span id="cb7-70"><a href="#cb7-70" tabindex="-1"></a><span class="co">#&gt; 68     totalrr   0.4140  0.0257</span></span>
-<span id="cb7-71"><a href="#cb7-71" tabindex="-1"></a><span class="co">#&gt; 69     totalr2   0.0103  0.0028</span></span>
-<span id="cb7-72"><a href="#cb7-72" tabindex="-1"></a><span class="co">#&gt; 70     total22   1.0309  0.2041</span></span>
-<span id="cb7-73"><a href="#cb7-73" tabindex="-1"></a><span class="co">#&gt; 71  residualsX  41.1754  1.0946</span></span>
-<span id="cb7-74"><a href="#cb7-74" tabindex="-1"></a><span class="co">#&gt; 72  residualsM  19.4429  0.5484</span></span>
-<span id="cb7-75"><a href="#cb7-75" tabindex="-1"></a><span class="co">#&gt; 73  residualsY  33.9664  0.8762</span></span>
-<span id="cb7-76"><a href="#cb7-76" tabindex="-1"></a><span class="co">#&gt; 74 residualsMX   7.0079  0.6956</span></span>
-<span id="cb7-77"><a href="#cb7-77" tabindex="-1"></a><span class="co">#&gt; 75 residualsYX   1.8304  0.5624</span></span>
-<span id="cb7-78"><a href="#cb7-78" tabindex="-1"></a><span class="co">#&gt; 76 residualsYM   2.5686  0.5005</span></span></code></pre></div>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="co">#&gt;           Name      Estimate           SE</span></span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="co">#&gt; 1      muetaX1  2.113461e+00  0.024463187</span></span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co">#&gt; 2      muetaXr  1.118428e+02  0.826779517</span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co">#&gt; 3      muetaX2  6.873752e-01  0.013546743</span></span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="co">#&gt; 4         mugX  2.631556e+01  0.248781669</span></span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co">#&gt; 5      psiX1X1  1.894248e-01  0.017600091</span></span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="co">#&gt; 6      psiX1Xr  5.032575e+00  0.469665404</span></span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a><span class="co">#&gt; 7      psiX1X2 -2.735054e-02  0.006534708</span></span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="co">#&gt; 8      psiXrXr  2.583072e+02 17.376671959</span></span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a><span class="co">#&gt; 9      psiXrX2 -2.152757e+00  0.226104688</span></span>
+<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a><span class="co">#&gt; 10     psiX2X2  3.406075e-02  0.004444882</span></span>
+<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a><span class="co">#&gt; 11     alphaM1  9.248644e-01  0.067103593</span></span>
+<span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a><span class="co">#&gt; 12     alphaMr  1.593221e+01  3.059394855</span></span>
+<span id="cb7-15"><a href="#cb7-15" tabindex="-1"></a><span class="co">#&gt; 13     alphaM2  4.586478e-01  0.320465732</span></span>
+<span id="cb7-16"><a href="#cb7-16" tabindex="-1"></a><span class="co">#&gt; 14        mugM  3.463420e+01  0.357438052</span></span>
+<span id="cb7-17"><a href="#cb7-17" tabindex="-1"></a><span class="co">#&gt; 15   psiM1M1_r  5.441177e-02  0.006219918</span></span>
+<span id="cb7-18"><a href="#cb7-18" tabindex="-1"></a><span class="co">#&gt; 16   psiM1Mr_r  1.766659e+00  0.192670626</span></span>
+<span id="cb7-19"><a href="#cb7-19" tabindex="-1"></a><span class="co">#&gt; 17   psiM1M2_r -7.266545e-03  0.004211347</span></span>
+<span id="cb7-20"><a href="#cb7-20" tabindex="-1"></a><span class="co">#&gt; 18   psiMrMr_r  1.044943e+02  7.975560048</span></span>
+<span id="cb7-21"><a href="#cb7-21" tabindex="-1"></a><span class="co">#&gt; 19   psiMrM2_r -7.655868e-01  0.155781875</span></span>
+<span id="cb7-22"><a href="#cb7-22" tabindex="-1"></a><span class="co">#&gt; 20   psiM2M2_r  2.325785e-02  0.005183435</span></span>
+<span id="cb7-23"><a href="#cb7-23" tabindex="-1"></a><span class="co">#&gt; 21     alphaY1  4.313663e-02  0.070372652</span></span>
+<span id="cb7-24"><a href="#cb7-24" tabindex="-1"></a><span class="co">#&gt; 22     alphaYr  5.940067e-01  1.506418168</span></span>
+<span id="cb7-25"><a href="#cb7-25" tabindex="-1"></a><span class="co">#&gt; 23     alphaY2 -1.150213e+00  0.314149207</span></span>
+<span id="cb7-26"><a href="#cb7-26" tabindex="-1"></a><span class="co">#&gt; 24        mugY  3.368094e+01  1.003692837</span></span>
+<span id="cb7-27"><a href="#cb7-27" tabindex="-1"></a><span class="co">#&gt; 25   psiY1Y1_r  1.945689e-02  0.004126769</span></span>
+<span id="cb7-28"><a href="#cb7-28" tabindex="-1"></a><span class="co">#&gt; 26   psiY1Yr_r  5.091720e-01  0.100101792</span></span>
+<span id="cb7-29"><a href="#cb7-29" tabindex="-1"></a><span class="co">#&gt; 27   psiY1Y2_r -9.642075e-04  0.002837145</span></span>
+<span id="cb7-30"><a href="#cb7-30" tabindex="-1"></a><span class="co">#&gt; 28   psiYrYr_r  3.665495e+01  3.445173005</span></span>
+<span id="cb7-31"><a href="#cb7-31" tabindex="-1"></a><span class="co">#&gt; 29   psiYrY2_r -3.654724e-01  0.084213601</span></span>
+<span id="cb7-32"><a href="#cb7-32" tabindex="-1"></a><span class="co">#&gt; 30   psiY2Y2_r  7.930385e-03  0.004366445</span></span>
+<span id="cb7-33"><a href="#cb7-33" tabindex="-1"></a><span class="co">#&gt; 31    betaX1Y1  3.987623e-01  0.031347715</span></span>
+<span id="cb7-34"><a href="#cb7-34" tabindex="-1"></a><span class="co">#&gt; 32    betaX1Yr  6.690534e-01  1.095564944</span></span>
+<span id="cb7-35"><a href="#cb7-35" tabindex="-1"></a><span class="co">#&gt; 33    betaX1Y2  6.538787e-02  0.058294341</span></span>
+<span id="cb7-36"><a href="#cb7-36" tabindex="-1"></a><span class="co">#&gt; 34    betaXrYr  7.446452e-01  0.030914504</span></span>
+<span id="cb7-37"><a href="#cb7-37" tabindex="-1"></a><span class="co">#&gt; 35    betaXrY2 -2.032093e-03  0.002563359</span></span>
+<span id="cb7-38"><a href="#cb7-38" tabindex="-1"></a><span class="co">#&gt; 36    betaX2Y2  4.753052e-01  0.189917023</span></span>
+<span id="cb7-39"><a href="#cb7-39" tabindex="-1"></a><span class="co">#&gt; 37    betaX1M1  1.540497e-01  0.039781802</span></span>
+<span id="cb7-40"><a href="#cb7-40" tabindex="-1"></a><span class="co">#&gt; 38    betaX1Mr  4.451749e+00  1.346400691</span></span>
+<span id="cb7-41"><a href="#cb7-41" tabindex="-1"></a><span class="co">#&gt; 39    betaX1M2 -2.000375e-01  0.079828894</span></span>
+<span id="cb7-42"><a href="#cb7-42" tabindex="-1"></a><span class="co">#&gt; 40    betaXrMr  1.960615e-01  0.033999056</span></span>
+<span id="cb7-43"><a href="#cb7-43" tabindex="-1"></a><span class="co">#&gt; 41    betaXrM2  9.015947e-03  0.003365725</span></span>
+<span id="cb7-44"><a href="#cb7-44" tabindex="-1"></a><span class="co">#&gt; 42    betaX2M2  8.529928e-01  0.230998312</span></span>
+<span id="cb7-45"><a href="#cb7-45" tabindex="-1"></a><span class="co">#&gt; 43    betaM1Y1  2.718526e-01  0.054733417</span></span>
+<span id="cb7-46"><a href="#cb7-46" tabindex="-1"></a><span class="co">#&gt; 44    betaM1Yr -2.625031e+00  1.857629568</span></span>
+<span id="cb7-47"><a href="#cb7-47" tabindex="-1"></a><span class="co">#&gt; 45    betaM1Y2  9.006190e-03  0.102850159</span></span>
+<span id="cb7-48"><a href="#cb7-48" tabindex="-1"></a><span class="co">#&gt; 46    betaMrYr  2.927027e-01  0.039540828</span></span>
+<span id="cb7-49"><a href="#cb7-49" tabindex="-1"></a><span class="co">#&gt; 47    betaMrY2  2.805934e-03  0.002709719</span></span>
+<span id="cb7-50"><a href="#cb7-50" tabindex="-1"></a><span class="co">#&gt; 48    betaM2Y2  3.743428e-01  0.177590073</span></span>
+<span id="cb7-51"><a href="#cb7-51" tabindex="-1"></a><span class="co">#&gt; 49     muetaM1  1.767633e+00  0.016545054</span></span>
+<span id="cb7-52"><a href="#cb7-52" tabindex="-1"></a><span class="co">#&gt; 50     muetaMr  1.006294e+02  0.892396668</span></span>
+<span id="cb7-53"><a href="#cb7-53" tabindex="-1"></a><span class="co">#&gt; 51     muetaM2  6.962805e-01  0.017145668</span></span>
+<span id="cb7-54"><a href="#cb7-54" tabindex="-1"></a><span class="co">#&gt; 52     muetaY1  8.492502e-01  0.013125248</span></span>
+<span id="cb7-55"><a href="#cb7-55" tabindex="-1"></a><span class="co">#&gt; 53     muetaYr  5.674509e+01  0.903442092</span></span>
+<span id="cb7-56"><a href="#cb7-56" tabindex="-1"></a><span class="co">#&gt; 54     muetaY2  5.806370e-01  0.012985970</span></span>
+<span id="cb7-57"><a href="#cb7-57" tabindex="-1"></a><span class="co">#&gt; 55 mediator111  1.084046e-01  0.023262604</span></span>
+<span id="cb7-58"><a href="#cb7-58" tabindex="-1"></a><span class="co">#&gt; 56 mediator11r -1.046764e+00  0.741988748</span></span>
+<span id="cb7-59"><a href="#cb7-59" tabindex="-1"></a><span class="co">#&gt; 57 mediator112  3.591329e-03  0.041013689</span></span>
+<span id="cb7-60"><a href="#cb7-60" tabindex="-1"></a><span class="co">#&gt; 58 mediator1rr  1.958337e-01  0.311534689</span></span>
+<span id="cb7-61"><a href="#cb7-61" tabindex="-1"></a><span class="co">#&gt; 59 mediator1r2  1.877319e-03  0.004170095</span></span>
+<span id="cb7-62"><a href="#cb7-62" tabindex="-1"></a><span class="co">#&gt; 60 mediator122  2.447748e-02  0.028646054</span></span>
+<span id="cb7-63"><a href="#cb7-63" tabindex="-1"></a><span class="co">#&gt; 61 mediatorrrr  2.179596e-01  0.032336526</span></span>
+<span id="cb7-64"><a href="#cb7-64" tabindex="-1"></a><span class="co">#&gt; 62 mediatorrr2  2.089425e-03  0.001997517</span></span>
+<span id="cb7-65"><a href="#cb7-65" tabindex="-1"></a><span class="co">#&gt; 63 mediatorr22 -7.606996e-04  0.001199964</span></span>
+<span id="cb7-66"><a href="#cb7-66" tabindex="-1"></a><span class="co">#&gt; 64 mediator222  1.779271e-01  0.070384641</span></span>
+<span id="cb7-67"><a href="#cb7-67" tabindex="-1"></a><span class="co">#&gt; 65     total11  2.624542e-01  0.029304906</span></span>
+<span id="cb7-68"><a href="#cb7-68" tabindex="-1"></a><span class="co">#&gt; 66     total1r  3.600819e+00  1.160547193</span></span>
+<span id="cb7-69"><a href="#cb7-69" tabindex="-1"></a><span class="co">#&gt; 67     total12 -1.700913e-01  0.071862183</span></span>
+<span id="cb7-70"><a href="#cb7-70" tabindex="-1"></a><span class="co">#&gt; 68     totalrr  4.140211e-01  0.030946049</span></span>
+<span id="cb7-71"><a href="#cb7-71" tabindex="-1"></a><span class="co">#&gt; 69     totalr2  1.034467e-02  0.002902466</span></span>
+<span id="cb7-72"><a href="#cb7-72" tabindex="-1"></a><span class="co">#&gt; 70     total22  1.030920e+00  0.224142158</span></span>
+<span id="cb7-73"><a href="#cb7-73" tabindex="-1"></a><span class="co">#&gt; 71  residualsX  4.117715e+01  1.087857122</span></span>
+<span id="cb7-74"><a href="#cb7-74" tabindex="-1"></a><span class="co">#&gt; 72  residualsM  1.944187e+01  0.553516949</span></span>
+<span id="cb7-75"><a href="#cb7-75" tabindex="-1"></a><span class="co">#&gt; 73  residualsY  3.396886e+01  0.891650380</span></span>
+<span id="cb7-76"><a href="#cb7-76" tabindex="-1"></a><span class="co">#&gt; 74 residualsMX  7.007795e+00  0.746608061</span></span>
+<span id="cb7-77"><a href="#cb7-77" tabindex="-1"></a><span class="co">#&gt; 75 residualsYX  1.831448e+00  0.694328488</span></span>
+<span id="cb7-78"><a href="#cb7-78" tabindex="-1"></a><span class="co">#&gt; 76 residualsYM  2.568343e+00  0.557334388</span></span></code></pre></div>
 </div>
 
 
