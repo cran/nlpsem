@@ -135,6 +135,7 @@ validate_sub_Model <- function(sub_Model, intrinsic = NULL, curveFun = NULL,
     } else if (!(curveFun %in% c("linear", "LIN", "bilinear spline", "BLS"))) {
       stop("Longitudinal mediation model only allows for linear or bilinear spline functional form!")
     }
+    validate_med_names(y_var, m_var, x_var, x_type)
   }
 }
 
@@ -304,6 +305,51 @@ validate_columns <- function(dat, t_var, y_var, records,
   invisible(NULL)
 }
 
+#' Check that class-membership predictors are separate from the modeled variables
+#'
+#' Each class-specific model gives its outcomes, mediators, predictors, time-varying covariates and
+#' growth TICs a distribution of their own, and the class-membership model conditions on
+#' \code{cluster_TIC}. With one column in both roles the mixture objective is not a density, so the
+#' specification is rejected. Time variables enter as definition variables and may also predict
+#' class membership.
+#'
+#' @param cluster_TIC Optional character vector of cluster TIC column names.
+#' @param sub_Model A string naming the class-specific model.
+#' @param y_var A string or character vector of outcome variable prefix(es).
+#' @param records A numeric vector or list of numeric vectors specifying wave indices.
+#' @param growth_TIC Optional character vector of TIC column names.
+#' @param TVC Optional string specifying the TVC variable prefix.
+#' @param m_var Optional string specifying the mediator variable prefix.
+#' @param x_var Optional string specifying the predictor variable prefix.
+#' @param x_type Optional string indicating the predictor type ("baseline" or "longitudinal").
+#' @keywords internal
+#' @noRd
+validate_cluster_TIC_roles <- function(cluster_TIC, sub_Model, y_var, records, growth_TIC = NULL,
+                                       TVC = NULL, m_var = NULL, x_var = NULL, x_type = NULL) {
+  if (is.null(cluster_TIC)) return(invisible(NULL))
+  # Columns of one prefix over its record set (record set i when records is a list)
+  cols <- function(prefix, i) {
+    waves <- if (is.list(records)) { if (i <= length(records)) records[[i]] } else records
+    if (is.null(prefix) || is.null(waves)) character(0) else paste0(prefix, waves)
+  }
+  # The options are read by value, as the model builders read them: a named string or a factor selects
+  # the same model there, so it has to select the same set of modeled columns here.
+  modeled <- switch(as.character(sub_Model),
+    LGCM = , LCSM = c(cols(y_var, 1), growth_TIC),
+    TVC = c(cols(y_var, 1), cols(TVC, 1), growth_TIC),
+    MGM = unlist(lapply(seq_along(y_var), function(i) cols(y_var[i], i))),
+    MED = c(cols(y_var, 1), cols(m_var, 2),
+            if (isTRUE(x_type == "baseline")) x_var else cols(x_var, 3)))
+  shared <- intersect(cluster_TIC, modeled)
+  if (length(shared) > 0) {
+    stop("cluster_TIC names column(s) that the class-specific models also model: ",
+         paste(shared, collapse = ", "), ". A class-membership predictor cannot also be an outcome, ",
+         "a mediator, a predictor, a time-varying covariate or a growth TIC, because the mixture ",
+         "likelihood would not be a proper density. Name each column in one role.", call. = FALSE)
+  }
+  invisible(NULL)
+}
+
 #' Recode a grouping variable to consecutive integer codes 1..K
 #'
 #' Multiple-group helpers select each group with \code{dat[, grp_var] == k}, so the codes must be
@@ -334,6 +380,28 @@ validate_columns <- function(dat, t_var, y_var, records,
   list(codes = as.integer(codes), nClass = length(levels), levels = levels)
 }
 
+# All three longitudinal residual covariances are free and labelled by the
+# ordered pair of data prefixes (YM, YX, MX). Variance labels have their own
+# suffix, so the name of a pair can safely also be a process prefix.
+validate_med_names <- function(y_var, m_var, x_var, x_type) {
+  longitudinal <- isTRUE(x_type == "longitudinal")
+  processes <- c(y_var, m_var, if (longitudinal) x_var)
+  if (anyDuplicated(processes)) {
+    stop("The repeated outcome, mediator and predictor prefixes in a mediation model must be distinct.",
+         call. = FALSE)
+  }
+  if (longitudinal) {
+    pairs <- c(YM = paste0(y_var, m_var), YX = paste0(y_var, x_var), MX = paste0(m_var, x_var))
+    dup <- anyDuplicated(pairs)
+    if (dup) {
+      first <- match(pairs[dup], pairs)
+      stop("Ambiguous mediation residual covariance label ", pairs[dup], "_RES for ",
+           names(pairs)[first], " and ", names(pairs)[dup], ". Rename one process prefix.", call. = FALSE)
+    }
+  }
+  invisible(TRUE)
+}
+
 #' Check that the process prefixes of a multivariate model give unambiguous parameter labels
 #'
 #' Between-process parameters are labelled by joining the prefixes of the two processes (the pair
@@ -347,7 +415,7 @@ validate_columns <- function(dat, t_var, y_var, records,
 validate_mgm_names <- function(y_var, y_model = NULL) {
   y_var <- as.character(y_var)
   if (anyDuplicated(y_var)) stop("The process prefixes in 'y_var' must be distinct.", call. = FALSE)
-  if (identical(y_model, "LCSM") && anyDuplicated(tolower(y_var))) {
+  if (isTRUE(y_model == "LCSM") && anyDuplicated(tolower(y_var))) {
     stop("The process prefixes in 'y_var' must differ in more than letter case for a latent change score model.",
          call. = FALSE)
   }

@@ -5,6 +5,12 @@ knitr::opts_chunk$set(
 )
 has_data <- nzchar(system.file("extdata", "getMIX_examples.RData", package = "nlpsem"))
 knitr::opts_chunk$set(eval = has_data)
+# The guide explains the saved-fit advisory below. Match the warning condition before knitr wraps it.
+if (has_data) local({
+  sys.source(system.file("examples", "saved-fit-warnings.R", package = "nlpsem"), envir = environment())
+  evaluate_chunk <- knitr::knit_hooks$get("evaluate")
+  knitr::knit_hooks$set(evaluate = function(...) Filter(Negate(is_saved_fit_advisory), evaluate_chunk(...)))
+})
 
 ## ----message = FALSE----------------------------------------------------------
 library(nlpsem)

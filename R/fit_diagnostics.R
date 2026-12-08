@@ -24,8 +24,41 @@
 #' are outside this diagnostic's current scope. For fitted RAM models, checks
 #' cover the stored S matrix and its latent
 #' disturbance and manifest residual blocks, including jointly fitted children.
+#' An S matrix is checked as estimates when the fitted objective uses it. The
+#' search starts at the fit function of the fitted model and follows what each
+#' object uses in turn, through the slots that name objects: a
+#' maximum-likelihood fit function uses the expectation of its own model, a
+#' multigroup fit function its groups and an algebra fit function its algebra;
+#' an expectation uses its matrices, its mixture components and its
+#' between-level matrices; an algebra uses the objects in its formula; a
+#' matrix uses the objects in its square-bracket labels and the model that it
+#' joins. Slots that describe the data, such as the names of the observed
+#' variables, name no object. Use is kept for each object: a matrix is used
+#' when the objective uses one of its entries, and reaching one object of a
+#' model brings in no other object of that model, so the expectation of a
+#' model whose objective is an algebra of other fit functions is not checked.
+#' An independent nested model with fitted results of its own is checked as a
+#' fit of its own. An S matrix that the search does not reach is reported as
+#' unavailable, in the fitted model or in a nested model, because its stored
+#' values are not estimates. An algebra or a matrix that the fit function does
+#' not use brings nothing into the objective, whatever it names. The R fit
+#' function is the exception: its slots do not name what it reads, and it can
+#' read every object of its model and of the models nested in it. All of these
+#' objects are therefore treated as used, and a stored matrix that the
+#' function does not read is checked with the others. A fit function or an
+#' expectation of a class that the search does not know is treated in the
+#' same way.
 #' Cached nlpsem covariance algebras ending in \code{_psi0}, \code{_psi_r} or
-#' \code{_psi_s} are also inspected. Scalar-label block algebras are matched to
+#' \code{_psi_s} are also inspected, when the objective uses them or when it
+#' uses an object of their model and they draw on nothing outside the fit,
+#' directly or through the objects that they read. An object draws on the fit
+#' when the objective uses it; otherwise an algebra must belong to a model
+#' with an object in the objective, and a matrix to a model whose expectation
+#' the objective uses. A scalar label names the value shared by the matrix
+#' entries that carry it: it draws on the fit when the objective reads it, in
+#' a matrix or in an algebra that it uses, and names a start or a constant
+#' otherwise.
+#' Scalar-label block algebras are matched to
 #' their positions in RAM S. A block joining distinct variable sets is reported
 #' separately in \code{cross_covariances}: its entries may be negative and it need not be
 #' symmetric. Admissibility is checked on the assembled joint RAM S, not on
@@ -107,14 +140,19 @@ getDiagnostics <- function(object, tolerance = 1e-8) {
       negative_variances = check$negative_diagonals, detail = check$detail,
       stringsAsFactors = FALSE)
   }
-  walk <- function(model, path, jointly_fitted) {
+  # Objects whose stored values come from the fit; a stored matrix outside them is not read as estimates
+  from_fit <- if (fitted) .diagnostic_fitted_objects(object) else character()
+  in_fit <- function(model, name) paste(model@name, name, sep = ".") %in% from_fit
+  not_fitted <- if (fitted) "Takes no part in the fitted objective" else "Model has no fitted results"
+  walk <- function(model, path) {
     ram <- methods::is(model@expectation, "MxExpectationRAM")
     if (ram) {
       ref <- model@expectation@S
       S <- if (length(ref) == 1L) model@matrices[[ref]] else NULL
-      if (!jointly_fitted) {
+      S_fitted <- in_fit(model, "expectation") || (length(ref) == 1L && in_fit(model, ref))
+      if (!S_fitted) {
         add(path, if (length(ref) == 1L) ref else "S", "RAM disturbances",
-            unavailable = "Model has no fitted results; starts are not checked as estimates")
+            unavailable = paste0(not_fitted, "; ", if (fitted) "stored values" else "starts", " are not checked as estimates"))
       } else if (is.null(S)) {
         add(path, if (length(ref) == 1L) ref else "S", "RAM disturbances",
             unavailable = "RAM S is not a local stored matrix")
@@ -133,7 +171,7 @@ getDiagnostics <- function(object, tolerance = 1e-8) {
       }
       covariances <- grep("_psi(0|_r|_s)$", names(model@algebras), value = TRUE)
       for (name in covariances) {
-        unavailable <- if (!jointly_fitted) "Model has no fitted results" else if (
+        unavailable <- if (!in_fit(model, name)) not_fitted else if (
           .diagnostic_has_definition_variables(model, name)) "Definition-variable covariance requires row-specific evaluation" else NULL
         values <- model@algebras[[name]]@result
         cross <- if (!is.null(S)) {
@@ -145,7 +183,7 @@ getDiagnostics <- function(object, tolerance = 1e-8) {
           stored <- is.matrix(values) && length(values) &&
             identical(dim(values), c(length(cross$rows), length(cross$columns)))
           finite <- stored && all(is.finite(values))
-          joint_available <- jointly_fitted && !.diagnostic_has_definition_variables(model, ref)
+          joint_available <- S_fitted && !.diagnostic_has_definition_variables(model, ref)
           cross_status <- if (!is.null(unavailable) || !stored) "unavailable" else if (!finite) "nonfinite" else if (
             joint_available) "joint_covariance_checked" else "joint_covariance_unavailable"
           cross_rows[[length(cross_rows) + 1L]] <<- data.frame(model = path, matrix = name,
@@ -163,11 +201,9 @@ getDiagnostics <- function(object, tolerance = 1e-8) {
     } else if (!length(model@submodels)) {
       add(path, NA_character_, "Covariance", unavailable = "Only stored RAM covariance matrices are supported")
     }
-    for (name in names(model@submodels)) {
-      walk(model@submodels[[name]], paste(path, name, sep = "/"), jointly_fitted)
-    }
+    for (name in names(model@submodels)) walk(model@submodels[[name]], paste(path, name, sep = "/"))
   }
-  walk(object, object@name, fitted)
+  walk(object, object@name)
   covariance <- if (length(rows)) do.call(rbind, rows) else data.frame(
     model = character(), matrix = character(), block = character(), dimension = integer(),
     status = character(), minimum_variance = numeric(), minimum_eigenvalue = numeric(),
@@ -242,6 +278,183 @@ getDiagnostics <- function(object, tolerance = 1e-8) {
          "Definition-variable covariances and other unsupported expectations are not fully checked",
          "Identification, global optimality, repeated-start stability, and interval calibration are not established",
          "Stored outputs can be stale if a fitted model was manually modified"))
+}
+
+# The slots through which a fit function or an expectation names what it uses: `objects` slots name matrices
+# and algebras, `models` slots name models. They are the slots that OpenMx's own dependency methods read
+# (genericFitDependencies(), genericExpDependencies()), with the derivative and augmentation slots of the
+# GREML fit function. Every other character slot describes the data or the object itself (dims, threshnames,
+# .runDims, units and so on) and names nothing that the fit uses. OpenMx records the expectation of its own
+# model as a dependency of every fit function; `expectation` is TRUE here for the classes that calculate
+# their value from it, so that the expectation of a model with an algebra, multigroup or row objective is
+# not taken as used. A class outside these tables, such as the R fit function, is opaque: what it reads
+# cannot be told from its slots.
+.diagnostic_reference_slots <- list(
+  fitfunction = list(
+    MxFitFunctionML = list(expectation = TRUE),
+    MxFitFunctionWLS = list(expectation = TRUE),
+    MxFitFunctionGREML = list(expectation = TRUE, objects = c("dV", "aug", "augGrad", "augHess", "dyhat")),
+    MxFitFunctionMultigroup = list(models = "groups"),
+    MxFitFunctionAlgebra = list(objects = c("algebra", "gradient", "hessian")),
+    MxFitFunctionRow = list(objects = c("rowAlgebra", "reduceAlgebra"))),
+  expectation = list(
+    MxExpectationRAM = list(objects = c("A", "S", "F", "M", "thresholds", "discrete", "selectionVector", "between")),
+    MxExpectationLISREL = list(objects = c("LX", "LY", "BE", "GA", "PH", "PS", "TD", "TE", "TH", "TX", "TY", "KA", "AL",
+                                           "thresholds", "discrete", "selectionVector")),
+    MxExpectationNormal = list(objects = c("covariance", "means", "thresholds", "discrete", "selectionVector")),
+    MxExpectationStateSpace = list(objects = c("A", "B", "C", "D", "Q", "R", "x0", "P0", "u", "t")),
+    MxExpectationBA81 = list(objects = c("item", "mean", "cov")),
+    MxExpectationGREML = list(objects = c("V", "yhat")),
+    MxExpectationMixture = list(objects = "weights", models = "components"),
+    MxExpectationHiddenMarkov = list(objects = c("initial", "transition"), models = "components")))
+
+# The objects of `model` and of the models nested in it whose stored values come from the fit, as
+# "model.object" keys. The objective uses an object when a path of uses leads to it from the fit function of
+# `model`:
+#   a fit function    the objects and the models in its reference slots, and the expectation of its own model
+#                     when its value is calculated from it (.diagnostic_reference_slots)
+#   an expectation    the objects and the models in its reference slots
+#   an algebra        the symbols of its formula
+#   a matrix          the objects of its square-bracket labels ("G1.S[1,1]") and the expectation of the model
+#                     that it joins
+# An object name is read inside the model that holds it: an object of that model or an object of another
+# model ("G1.S"). A model name stands for the fit function of that model, and only a `models` slot holds one
+# (a multigroup group may also be written "G1.fitfunction"). Parameter labels, definition variables and the
+# names of observed variables name no object. An algebra or a matrix that nothing on this path uses brings
+# nothing in, whatever it names, and reaching one object of a model says nothing about its other objects. An
+# independent nested model is optimized on its own and keeps its own results, so its fit function starts a
+# path of its own. A fit function or an expectation of an opaque class can read every object of its model and
+# of the models below it, so all of them count as used.
+# An algebra that the objective does not use is calculated after the fit. Its stored result comes from the fit
+# when the objective uses an object of its model and the algebra draws on nothing outside the fit, directly
+# or through what it reads:
+#   a scalar label    names the value that every matrix entry carrying it shares. The objective reads it
+#                     through a matrix that it uses and that holds the label, or through an algebra that it
+#                     uses and that names the label. A label that the objective reads in neither way names
+#                     a start or a constant, wherever the matrices that hold it are
+#   an algebra        holds no value of its own: its labels and its objects decide, in a model that has an
+#                     object in the objective
+#   a matrix          that the objective does not use holds constants and starts. It counts in a model whose
+#                     expectation is used, when it has no free entry without a label and its labels and
+#                     square-bracket references draw on the fit in turn
+# A label that the objective reads says nothing about the matrix that holds it: the matrix, its model and
+# the expectation of that model stay outside the objective unless a path of uses reaches them.
+.diagnostic_fitted_objects <- function(model) {
+  models <- list()
+  collect <- function(m) {
+    models[[m@name]] <<- m
+    for (child in m@submodels) collect(child)
+  }
+  collect(model)
+  everything <- function(m) {
+    c(lapply(c("fitfunction", "expectation", names(m@matrices), names(m@algebras)), function(object) c(m@name, object)),
+      unlist(lapply(m@submodels, everything), recursive = FALSE, use.names = FALSE))
+  }
+  named <- function(x, slots) {
+    slots <- slots[vapply(slots, function(s) methods::.hasSlot(x, s), logical(1))]
+    unlist(lapply(slots, function(s) {
+      value <- methods::slot(x, s)
+      if (is.character(value)) value else character()
+    }), use.names = FALSE)
+  }
+  holds <- function(m, object) {
+    switch(object, fitfunction = !is.null(m@fitfunction), expectation = !is.null(m@expectation),
+           object %in% c(names(m@matrices), names(m@algebras)))
+  }
+  # One object name, read inside model `m`, as c(model, object); NULL when it names no object
+  object_of <- function(m, reference) {
+    if (is.na(reference) || !nzchar(reference)) return(NULL)
+    if (reference == "objective") reference <- "fitfunction"
+    if (holds(m, reference)) return(c(m@name, reference))
+    owner <- sub("[.].*$", "", reference)
+    object <- sub("^[^.]*[.]", "", reference)
+    if (object == "objective") object <- "fitfunction"
+    if (owner != reference && owner %in% names(models) && holds(models[[owner]], object)) return(c(owner, object))
+    NULL
+  }
+  # One entry of a `models` slot: a model name, or an object name
+  model_of <- function(m, reference) {
+    if (!is.na(reference) && reference %in% names(models)) c(reference, "fitfunction") else object_of(m, reference)
+  }
+  # What one object of model `m` uses, as c(model, object) pairs; NULL when its class is opaque
+  uses <- function(m, object) {
+    found <- if (object %in% c("fitfunction", "expectation")) {
+      x <- methods::slot(m, object)
+      if (is.null(x)) return(list())
+      known <- .diagnostic_reference_slots[[object]]
+      known <- known[vapply(names(known), function(known_class) methods::is(x, known_class), logical(1))]
+      if (!length(known)) return(NULL)
+      c(lapply(named(x, known[[1L]]$objects), function(reference) object_of(m, reference)),
+        lapply(named(x, known[[1L]]$models), function(reference) model_of(m, reference)),
+        if (isTRUE(known[[1L]]$expectation)) list(object_of(m, "expectation")))
+    } else if (!is.null(m@algebras[[object]])) {
+      lapply(all.names(m@algebras[[object]]@formula, functions = FALSE), function(reference) object_of(m, reference))
+    } else {
+      x <- m@matrices[[object]]
+      labels <- as.vector(x@labels)
+      joins <- methods::.hasSlot(x, "joinModel") && length(x@joinModel) == 1L && !is.na(x@joinModel) &&
+        x@joinModel %in% names(models)
+      c(lapply(sub("\\[.*$", "", labels[!is.na(labels) & grepl("[", labels, fixed = TRUE)]),
+               function(reference) object_of(m, reference)),
+        if (joins) list(c(x@joinModel, "expectation")))
+    }
+    Filter(Negate(is.null), found)
+  }
+  own_fit <- function(m) {
+    fit <- m@output$Minus2LogLikelihood
+    code <- m@output$status$code
+    isTRUE(m@independent) && length(fit) == 1L && is.finite(fit) && length(code) == 1L && is.finite(code)
+  }
+  starts <- unique(c(model@name, names(models)[vapply(models, own_fit, logical(1))]))
+  queue <- lapply(starts, function(name) c(name, "fitfunction"))
+  used <- character()
+  reached <- list()
+  while (length(queue)) {
+    at <- queue[[1L]]
+    queue <- queue[-1L]
+    key <- paste(at, collapse = ".")
+    if (key %in% used) next
+    used <- c(used, key)
+    reached[[length(reached) + 1L]] <- at
+    found <- uses(models[[at[1L]]], at[2L])
+    queue <- c(queue, if (is.null(found)) everything(models[[at[1L]]]) else found)
+  }
+  # The scalar labels that each matrix holds: not square-bracket references, not definition variables
+  held <- do.call(c, unname(lapply(models, function(m) {
+    stats::setNames(lapply(m@matrices, function(x) {
+      labels <- as.vector(x@labels)
+      unique(labels[!is.na(labels) & !grepl("[", labels, fixed = TRUE) & !grepl("(^|[.])data[.]", labels)])
+    }), paste(m@name, names(m@matrices), sep = ".")[seq_along(m@matrices)])
+  })))
+  tree_labels <- unique(unlist(held, use.names = FALSE))
+  # The scalar labels that one object of model `m` reads: those that a matrix holds, those that the formula
+  # of an algebra names
+  reads <- function(m, object) {
+    if (is.null(m@algebras[[object]])) return(held[[paste(m@name, object, sep = ".")]])
+    symbols <- all.names(m@algebras[[object]]@formula, functions = FALSE)
+    intersect(symbols[vapply(symbols, function(symbol) is.null(object_of(m, symbol)), logical(1))], tree_labels)
+  }
+  # The labels that the objective reads, through the matrices and the algebras that it uses
+  fit_labels <- unique(unlist(lapply(reached, function(at) reads(models[[at[1L]]], at[2L])), use.names = FALSE))
+  takes_part <- function(name) any(startsWith(used, paste0(name, ".")))
+  fitted_model <- function(name) paste(name, "expectation", sep = ".") %in% used
+  draws_on_fit <- function(at, seen = character()) {
+    key <- paste(at, collapse = ".")
+    if (key %in% used || key %in% seen) return(TRUE)
+    if (at[2L] %in% c("fitfunction", "expectation")) return(FALSE)
+    m <- models[[at[1L]]]
+    x <- m@matrices[[at[2L]]]
+    own <- if (is.null(x)) takes_part(at[1L]) else fitted_model(at[1L]) && !any(x@free & is.na(x@labels))
+    own && all(reads(m, at[2L]) %in% fit_labels) &&
+      all(vapply(uses(m, at[2L]), draws_on_fit, logical(1), seen = c(seen, key)))
+  }
+  calculated <- unlist(lapply(names(models)[vapply(names(models), takes_part, logical(1))], function(name) {
+    keys <- paste(name, names(models[[name]]@algebras), sep = ".")[seq_along(models[[name]]@algebras)]
+    keys[!keys %in% used & vapply(names(models[[name]]@algebras), function(algebra) {
+      draws_on_fit(c(name, algebra))
+    }, logical(1))]
+  }), use.names = FALSE)
+  c(used, calculated)
 }
 
 # Recognize scalar-label blocks by their placement in S, not by their names or

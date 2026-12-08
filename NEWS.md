@@ -1,3 +1,97 @@
+# nlpsem 1.0.1
+
+* Corrects mediation parameter tables. In 1.0.0, labels in longitudinal
+  mediation tables could exchange the predictor-to-mediator and
+  predictor-to-outcome estimates and standard errors. Some mediator and outcome
+  residual variances were also exchanged. Users who reported these rows from
+  1.0.0 should check the named coefficients and standard errors in the fitted
+  OpenMx model. The two shipped mediation tables are rebuilt from their original
+  fitted models.
+* Multiple-group and mixture mediation tables use the supplied process prefixes
+  when retrieving residual variances and covariances. Longitudinal mediation
+  models now identify prefix combinations that would give two distinct
+  covariances the same OpenMx parameter label and ask for a different prefix.
+* A single `res_cor` value starts every residual correlation. In 1.0.0,
+  longitudinal mediation models and multivariate models with three or more
+  outcomes gave the value to the first pair of processes and started the other
+  residual covariances at zero. A vector shorter than the number of pairs is
+  recycled.
+* Fits requested with `paramOut = TRUE` retain the fitted model and omit the
+  estimate table with a warning when OpenMx omits the parameter covariance or
+  returns no usable parameter variances. This includes SLSQP fits that return
+  an all-zero covariance matrix with Hessian calculation disabled.
+  `getFigure()` and `plot()` explain why pointwise intervals are unavailable.
+  Likelihood and bootstrap intervals can still be requested from the fitted model.
+* Growth-curve plots can display a single selected wave and include the last
+  selected wave mean even when the time span is shorter than a grid step.
+  With two to four
+  distinct usable times in the sparsest group, the observed curves connect
+  occasion means. This also applies through nine times when the largest group
+  contains at least 1,000 usable observations. `mgcv` is declared in `Suggests`
+  for the ggplot2 smoother used on larger groups with enough distinct occasions.
+* The example guides and saved-fit tests handle the OpenMx advisory for models
+  created with a different version. The shipped fitted models retain their
+  original OpenMx provenance.
+* The numerical reference tests exercise the existing retry option on three
+  mediation models and check individual fitted coefficients, convergence,
+  admissibility, likelihood, Hessians and standard-error availability.
+* `getMIX()` stops when a `cluster_TIC` column is also a variable of the
+  class-specific models: an outcome, a mediator, a predictor, a time-varying
+  covariate or a growth TIC. Each class gives these variables a distribution of
+  their own, so with one column in both roles the fitted objective was not a
+  likelihood, and the reported log-likelihood, information criteria and
+  likelihood-ratio comparisons were not valid. Earlier versions fitted such a
+  model without a message; users who named one column in both roles should
+  refit with the column in one role. A time variable can still predict class
+  membership.
+* `getEstimateStats()` returns missing Wald limits, as it already returned a
+  missing p-value, for a row with a zero standard error in a supplied estimate
+  table. Earlier versions returned an interval of zero width.
+* `ggplot2 (>= 3.4.0)` and `tidyr (>= 1.0.0)` are declared as minimum versions:
+  the plots use `linewidth` and the reshaping code uses `pivot_longer()`.
+* Automatic starting values for `getMIX()` read a data column called `label` as
+  supplied. Earlier versions wrote the provisional classes into a column of
+  that name while they computed the starting values, so a growth TIC, a
+  class-membership predictor or a baseline mediation predictor called `label`
+  started from the class codes instead of its own values, and the fit could end
+  at a different solution. Users with a covariate of that name should refit.
+* `plot()` reads the saved `sub_Model` and `x_type` of a fit by value, as
+  `getFigure()` reads them. In 1.0.0, a longitudinal mediation model fitted with
+  `x_type` given as a named string or a factor stopped in the default plot with
+  a request for display names. The process-name checks of the multivariate
+  models and the growth-component labels of time-varying covariate plots read
+  `sub_Model` and `y_model` in the same way; in 1.0.0 they were skipped for an
+  option given as a named string or a factor.
+* `getIndFS()` keeps every definition variable of the fitted model, whatever
+  characters its column name holds. In 1.0.0, individual measurement times with
+  a prefix written outside ASCII were dropped before scoring, which then stopped
+  with "undefined columns selected".
+* `getMIX()` builds mixtures with eleven or more classes and ten or more
+  class-membership predictors. For these models an underscore separates the
+  class and coefficient indices in the labels of the membership coefficients
+  (`beta11_0`, `beta1_10`); joined directly, two coefficients shared the label
+  `beta110` and OpenMx rejected the model. Every other model keeps its labels
+  (`beta20`, `beta21`, ...).
+* `getDiagnostics()` checks a stored covariance matrix when the fitted
+  objective uses it. The search starts at the fit function of the fitted model
+  and follows what each object uses in turn, through the slots that name
+  objects: groups, mixture components, expectations with their matrices,
+  algebras, and matrices with their square-bracket labels and between-level
+  joins. The names of observed variables name no object. Use is kept for each
+  object, so the expectation of a model whose objective is an algebra of other
+  fit functions is not checked. An independent model with fitted results of its
+  own is checked as a fit of its own. A matrix that the search does not reach
+  is reported as unavailable, including one that is named only by an algebra or
+  a matrix that the fit function does not use. An R fit function can read every
+  object of its model and of the models nested in it, so all of them are
+  checked. A cached covariance algebra that the objective does not use is
+  checked when it draws on the fit alone: on objects that the objective uses,
+  on other matrices of models whose expectation the objective uses, and on
+  scalar labels that the objective reads in a matrix or in an algebra that it
+  uses. In 1.0.0 the stored values of every nested RAM model were checked as
+  estimates, so a custom `MxModel` with an unused child could report covariance
+  problems that were not part of the fit.
+
 # nlpsem 1.0.0
 
 * Adds simulation of univariate, multivariate, time-varying covariate and mediation

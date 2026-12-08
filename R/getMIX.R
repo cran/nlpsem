@@ -17,7 +17,9 @@
 #' score models with a time-varying covariate), \code{"MGM"} (for multivariate latent growth curve models or latent change score models),
 #' and \code{"MED"} (for longitudinal mediation models).
 #' @param cluster_TIC A string or character vector representing the column name(s) for time-invariant covariate(s) indicating cluster
-#' formations. Default is \code{NULL}, indicating no such time-invariant covariates are present in the model.
+#' formations. Default is \code{NULL}, indicating no such time-invariant covariates are present in the model. A column named
+#' here cannot also be a variable of the class-specific models: an outcome, a mediator, a predictor, a time-varying covariate
+#' or a growth TIC named in \code{growth_TIC}.
 #' @param t_var A string specifying the prefix of the column names corresponding to the time variable for each study wave.
 #' This applies when \code{sub_Model} is \code{"LGCM"}, \code{"LCSM"} or \code{"TVC"}. For \code{sub_Model} being \code{"MGM"}
 #' or \code{"MED"}, \code{t_var} should be a string vector where each element corresponds to the time variable prefix for each
@@ -40,6 +42,8 @@
 #' By default, this is \code{NULL} as this argument is only required when \code{sub_Model} is \code{"TVC"} or \code{"MGM"}.
 #' @param m_var A string that specifies the prefix of the column names corresponding to the mediator variable at each study wave.
 #' By default, this is \code{NULL} as this argument is only required when \code{sub_Model} is \code{"MED"}.
+#' For mediation with a longitudinal predictor, joining each pair of process prefixes in
+#' outcome, mediator, predictor order must give a different residual covariance label.
 #' @param x_type A string indicating the type of predictor variable used in the model. Supported values are \code{"baseline"}
 #' and \code{"longitudinal"}. By default, this is \code{NULL} as this argument is only required when \code{sub_Model} is \code{"MED"}.
 #' @param x_var A string specifying the baseline predictor if \code{x_type = "baseline"}, or the prefix of the column names
@@ -63,6 +67,8 @@
 #' class. Applicable when the sub_Model is \code{"TVC"} (when \code{decompose != 0}), \code{"MGM"}, or \code{"MED"}. Default is
 #' \code{NULL}, in which case the residual correlations of \code{"TVC"} and \code{"MGM"} models are estimated from the
 #' per-person curve residuals (with \code{0.3} as fallback) and those of \code{"MED"} models start at \code{0.3}.
+#' Within a class, a single value is used for every pair of processes and a shorter vector is recycled; the pairs follow
+#' the order given for \code{\link{getMGM}} and \code{\link{getMediation}}.
 #' @param tries An integer specifying the number of additional optimization attempts. Default is \code{NULL}.
 #' @param OKStatus An integer (vector) specifying acceptable status codes for convergence. Default is \code{0}.
 #' @param jitterD A string specifying the distribution for jitter. Supported values are: \code{"runif"} (uniform
@@ -70,8 +76,11 @@
 #' @param loc A numeric value representing the location parameter of the jitter distribution. Default is \code{1}.
 #' @param scale A numeric value representing the scale parameter of the jitter distribution. Default is \code{0.25}.
 #' @param paramOut A logical flag indicating whether to output the parameter estimates and standard errors. Default is \code{FALSE}.
+#' The table needs the standard errors of the fit. If OpenMx did not compute them (for example with
+#' \code{mxOption(NULL, "Standard Errors", "No")}), the fitted model is returned without the table, with a warning.
 #' @param names A character vector specifying parameter names. Default is \code{NULL}, in which case
 #' meaningful names are automatically generated based on the model configuration.
+#' Custom names replace the automatic within-class row labels in the same order, before the class prefix is added.
 #'
 #' @return An object of class \code{myMxOutput}. Depending on the \code{paramOut} argument, the object may contain the following slots:
 #' \itemize{
@@ -179,7 +188,10 @@ getMIX <- function(dat, prop_starts, sub_Model, cluster_TIC = NULL, t_var, recor
   validate_columns(dat, t_var = t_var, y_var = y_var, records = records,
                    growth_TIC = growth_TIC, TVC = TVC, m_var = m_var,
                    x_var = x_var, x_type = x_type, cluster_TIC = cluster_TIC)
-  if (identical(sub_Model, "MGM")) validate_mgm_names(y_var, y_model)
+  validate_cluster_TIC_roles(cluster_TIC, sub_Model = sub_Model, y_var = y_var, records = records,
+                             growth_TIC = growth_TIC, TVC = TVC, m_var = m_var, x_var = x_var,
+                             x_type = x_type)
+  if (isTRUE(sub_Model == "MGM")) validate_mgm_names(y_var, y_model)
   nClass <- length(prop_starts)
   if (paramOut && !is.null(names)) {
     expected_names <- .auto_names_subModel(sub_Model, curveFun, intrinsic, growth_TIC,
@@ -226,14 +238,14 @@ getMIX <- function(dat, prop_starts, sub_Model, cluster_TIC = NULL, t_var, recor
   model <- fit_std$model
   metadata$fitting$standardization <- fit_std$standardization
   ## Print out the point estimates and standard errors for the parameters of interest
-  if(paramOut){
+  if(paramOut && .estimates_available(model)){
     if (is.null(names)) {
       names <- .auto_names_subModel(sub_Model, curveFun, intrinsic, growth_TIC,
                                      records, y_model, decompose, y_var, m_var, x_type, x_var)
     }
     MIX_output <- getMIX.output(model = model, nClass = nClass, sub_Model = sub_Model, cluster_TIC = cluster_TIC,
                                 y_var = y_var, curveFun = curveFun, x_type = x_type, records = records,
-                                growth_TIC = growth_TIC, y_model = y_model, decompose = decompose, names = names)
+                                growth_TIC = growth_TIC, y_model = y_model, decompose = decompose, names = names, m_var = m_var, x_var = x_var)
     model <- new("myMxOutput", mxOutput = model, Estimates = MIX_output)
   }
   else{

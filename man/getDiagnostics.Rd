@@ -34,8 +34,41 @@ optimizer status. Other fit objectives, including weighted least squares,
 are outside this diagnostic's current scope. For fitted RAM models, checks
 cover the stored S matrix and its latent
 disturbance and manifest residual blocks, including jointly fitted children.
+An S matrix is checked as estimates when the fitted objective uses it. The
+search starts at the fit function of the fitted model and follows what each
+object uses in turn, through the slots that name objects: a
+maximum-likelihood fit function uses the expectation of its own model, a
+multigroup fit function its groups and an algebra fit function its algebra;
+an expectation uses its matrices, its mixture components and its
+between-level matrices; an algebra uses the objects in its formula; a
+matrix uses the objects in its square-bracket labels and the model that it
+joins. Slots that describe the data, such as the names of the observed
+variables, name no object. Use is kept for each object: a matrix is used
+when the objective uses one of its entries, and reaching one object of a
+model brings in no other object of that model, so the expectation of a
+model whose objective is an algebra of other fit functions is not checked.
+An independent nested model with fitted results of its own is checked as a
+fit of its own. An S matrix that the search does not reach is reported as
+unavailable, in the fitted model or in a nested model, because its stored
+values are not estimates. An algebra or a matrix that the fit function does
+not use brings nothing into the objective, whatever it names. The R fit
+function is the exception: its slots do not name what it reads, and it can
+read every object of its model and of the models nested in it. All of these
+objects are therefore treated as used, and a stored matrix that the
+function does not read is checked with the others. A fit function or an
+expectation of a class that the search does not know is treated in the
+same way.
 Cached nlpsem covariance algebras ending in \code{_psi0}, \code{_psi_r} or
-\code{_psi_s} are also inspected. Scalar-label block algebras are matched to
+\code{_psi_s} are also inspected, when the objective uses them or when it
+uses an object of their model and they draw on nothing outside the fit,
+directly or through the objects that they read. An object draws on the fit
+when the objective uses it; otherwise an algebra must belong to a model
+with an object in the objective, and a matrix to a model whose expectation
+the objective uses. A scalar label names the value shared by the matrix
+entries that carry it: it draws on the fit when the objective reads it, in
+a matrix or in an algebra that it uses, and names a start or a constant
+otherwise.
+Scalar-label block algebras are matched to
 their positions in RAM S. A block joining distinct variable sets is reported
 separately in \code{cross_covariances}: its entries may be negative and it need not be
 symmetric. Admissibility is checked on the assembled joint RAM S, not on

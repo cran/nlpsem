@@ -344,19 +344,24 @@ Models</h1>
 
 <p>The saved examples below were generated with nlpsem 1.0.0.9006;
 <code>extdata/REGENERATED.txt</code> records the versions and how the
-fits compare with the previous ones. They were fitted before version
-1.0.0 changed the starting values of the mediation disturbance
-covariances: with the 1.0.0 starts, the call in Example 1 reaches the
-same likelihood and estimates (two standard errors differ), and the call
-in Example 2 reaches the same likelihood (within 0.002) at a point where
-the numerical Hessian is indefinite and three standard errors are
+fits compare with the previous ones. In nlpsem 1.0.1, the estimate
+tables were rebuilt from these stored fits to put mediator and outcome
+residual variances, longitudinal predictor paths, and their standard
+errors under their correct labels. The original fits predate the change
+to mediation disturbance covariance starting values in version 1.0.0:
+with the 1.0.0 starts, the call in Example 1 reaches the same likelihood
+and estimates (two standard errors differ), and the call in Example 2
+reaches the same likelihood (within 0.002) at a point where the
+numerical Hessian is indefinite and three standard errors are
 unavailable, so <code>getMediation()</code> issues its diagnostics
 warning (<code>REGENERATED.txt</code> gives the details). Rendering this
 guide does not refit its disabled model-fitting chunks. Refit with the
 current version for a new analysis, use <code>getDiagnostics()</code> to
 check admissibility and uncertainty, and compare multiple starts for
 difficult nonlinear or mixture models. These examples are not evidence
-of numerical qualification.</p>
+of numerical qualification. OpenMx can print a version advisory when the
+installed version differs from the one that created the saved fits
+(OpenMx 2.22.11). The guide omits this repeated advisory.</p>
 <div id="load-nlpsem-package-dependent-packages-and-set-csolnp-as-the-optimizer" class="section level2">
 <h2>Load nlpsem package, dependent packages and set CSOLNP as the
 optimizer</h2>
@@ -449,8 +454,8 @@ through the development of reading ability.</h2>
 <span id="cb5-49"><a href="#cb5-49" tabindex="-1"></a><span class="co">#&gt; 47      total1  3.861483e-02  0.015576519</span></span>
 <span id="cb5-50"><a href="#cb5-50" tabindex="-1"></a><span class="co">#&gt; 48      totalr  5.335374e+00  0.692138153</span></span>
 <span id="cb5-51"><a href="#cb5-51" tabindex="-1"></a><span class="co">#&gt; 49      total2 -4.693059e-02  0.013298078</span></span>
-<span id="cb5-52"><a href="#cb5-52" tabindex="-1"></a><span class="co">#&gt; 50  residualsM  3.388571e+01  0.872610790</span></span>
-<span id="cb5-53"><a href="#cb5-53" tabindex="-1"></a><span class="co">#&gt; 51  residualsY  4.056665e+01  1.061976733</span></span>
+<span id="cb5-52"><a href="#cb5-52" tabindex="-1"></a><span class="co">#&gt; 50  residualsM  4.056665e+01  1.061976733</span></span>
+<span id="cb5-53"><a href="#cb5-53" tabindex="-1"></a><span class="co">#&gt; 51  residualsY  3.388571e+01  0.872610790</span></span>
 <span id="cb5-54"><a href="#cb5-54" tabindex="-1"></a><span class="co">#&gt; 52 residualsYM  6.926780e+00  0.686052327</span></span></code></pre></div>
 </div>
 <div id="example-2-fit-longitudinal-mediation-model-with-a-bilinear-spline-functional-form-to-assess-how-the-development-of-reading-ability-influences-the-development-of-science-ability-mediated-through-the-development-of-mathematics-ability." class="section level2">
@@ -496,18 +501,18 @@ development of mathematics ability.</h2>
 <span id="cb7-30"><a href="#cb7-30" tabindex="-1"></a><span class="co">#&gt; 28   psiYrYr_r  3.665495e+01  3.445173005</span></span>
 <span id="cb7-31"><a href="#cb7-31" tabindex="-1"></a><span class="co">#&gt; 29   psiYrY2_r -3.654724e-01  0.084213601</span></span>
 <span id="cb7-32"><a href="#cb7-32" tabindex="-1"></a><span class="co">#&gt; 30   psiY2Y2_r  7.930385e-03  0.004366445</span></span>
-<span id="cb7-33"><a href="#cb7-33" tabindex="-1"></a><span class="co">#&gt; 31    betaX1Y1  3.987623e-01  0.031347715</span></span>
-<span id="cb7-34"><a href="#cb7-34" tabindex="-1"></a><span class="co">#&gt; 32    betaX1Yr  6.690534e-01  1.095564944</span></span>
-<span id="cb7-35"><a href="#cb7-35" tabindex="-1"></a><span class="co">#&gt; 33    betaX1Y2  6.538787e-02  0.058294341</span></span>
-<span id="cb7-36"><a href="#cb7-36" tabindex="-1"></a><span class="co">#&gt; 34    betaXrYr  7.446452e-01  0.030914504</span></span>
-<span id="cb7-37"><a href="#cb7-37" tabindex="-1"></a><span class="co">#&gt; 35    betaXrY2 -2.032093e-03  0.002563359</span></span>
-<span id="cb7-38"><a href="#cb7-38" tabindex="-1"></a><span class="co">#&gt; 36    betaX2Y2  4.753052e-01  0.189917023</span></span>
-<span id="cb7-39"><a href="#cb7-39" tabindex="-1"></a><span class="co">#&gt; 37    betaX1M1  1.540497e-01  0.039781802</span></span>
-<span id="cb7-40"><a href="#cb7-40" tabindex="-1"></a><span class="co">#&gt; 38    betaX1Mr  4.451749e+00  1.346400691</span></span>
-<span id="cb7-41"><a href="#cb7-41" tabindex="-1"></a><span class="co">#&gt; 39    betaX1M2 -2.000375e-01  0.079828894</span></span>
-<span id="cb7-42"><a href="#cb7-42" tabindex="-1"></a><span class="co">#&gt; 40    betaXrMr  1.960615e-01  0.033999056</span></span>
-<span id="cb7-43"><a href="#cb7-43" tabindex="-1"></a><span class="co">#&gt; 41    betaXrM2  9.015947e-03  0.003365725</span></span>
-<span id="cb7-44"><a href="#cb7-44" tabindex="-1"></a><span class="co">#&gt; 42    betaX2M2  8.529928e-01  0.230998312</span></span>
+<span id="cb7-33"><a href="#cb7-33" tabindex="-1"></a><span class="co">#&gt; 31    betaX1Y1  1.540497e-01  0.039781802</span></span>
+<span id="cb7-34"><a href="#cb7-34" tabindex="-1"></a><span class="co">#&gt; 32    betaX1Yr  4.451749e+00  1.346400691</span></span>
+<span id="cb7-35"><a href="#cb7-35" tabindex="-1"></a><span class="co">#&gt; 33    betaX1Y2 -2.000375e-01  0.079828894</span></span>
+<span id="cb7-36"><a href="#cb7-36" tabindex="-1"></a><span class="co">#&gt; 34    betaXrYr  1.960615e-01  0.033999056</span></span>
+<span id="cb7-37"><a href="#cb7-37" tabindex="-1"></a><span class="co">#&gt; 35    betaXrY2  9.015947e-03  0.003365725</span></span>
+<span id="cb7-38"><a href="#cb7-38" tabindex="-1"></a><span class="co">#&gt; 36    betaX2Y2  8.529928e-01  0.230998312</span></span>
+<span id="cb7-39"><a href="#cb7-39" tabindex="-1"></a><span class="co">#&gt; 37    betaX1M1  3.987623e-01  0.031347715</span></span>
+<span id="cb7-40"><a href="#cb7-40" tabindex="-1"></a><span class="co">#&gt; 38    betaX1Mr  6.690534e-01  1.095564944</span></span>
+<span id="cb7-41"><a href="#cb7-41" tabindex="-1"></a><span class="co">#&gt; 39    betaX1M2  6.538787e-02  0.058294341</span></span>
+<span id="cb7-42"><a href="#cb7-42" tabindex="-1"></a><span class="co">#&gt; 40    betaXrMr  7.446452e-01  0.030914504</span></span>
+<span id="cb7-43"><a href="#cb7-43" tabindex="-1"></a><span class="co">#&gt; 41    betaXrM2 -2.032093e-03  0.002563359</span></span>
+<span id="cb7-44"><a href="#cb7-44" tabindex="-1"></a><span class="co">#&gt; 42    betaX2M2  4.753052e-01  0.189917023</span></span>
 <span id="cb7-45"><a href="#cb7-45" tabindex="-1"></a><span class="co">#&gt; 43    betaM1Y1  2.718526e-01  0.054733417</span></span>
 <span id="cb7-46"><a href="#cb7-46" tabindex="-1"></a><span class="co">#&gt; 44    betaM1Yr -2.625031e+00  1.857629568</span></span>
 <span id="cb7-47"><a href="#cb7-47" tabindex="-1"></a><span class="co">#&gt; 45    betaM1Y2  9.006190e-03  0.102850159</span></span>
@@ -537,8 +542,8 @@ development of mathematics ability.</h2>
 <span id="cb7-71"><a href="#cb7-71" tabindex="-1"></a><span class="co">#&gt; 69     totalr2  1.034467e-02  0.002902466</span></span>
 <span id="cb7-72"><a href="#cb7-72" tabindex="-1"></a><span class="co">#&gt; 70     total22  1.030920e+00  0.224142158</span></span>
 <span id="cb7-73"><a href="#cb7-73" tabindex="-1"></a><span class="co">#&gt; 71  residualsX  4.117715e+01  1.087857122</span></span>
-<span id="cb7-74"><a href="#cb7-74" tabindex="-1"></a><span class="co">#&gt; 72  residualsM  1.944187e+01  0.553516949</span></span>
-<span id="cb7-75"><a href="#cb7-75" tabindex="-1"></a><span class="co">#&gt; 73  residualsY  3.396886e+01  0.891650380</span></span>
+<span id="cb7-74"><a href="#cb7-74" tabindex="-1"></a><span class="co">#&gt; 72  residualsM  3.396886e+01  0.891650380</span></span>
+<span id="cb7-75"><a href="#cb7-75" tabindex="-1"></a><span class="co">#&gt; 73  residualsY  1.944187e+01  0.553516949</span></span>
 <span id="cb7-76"><a href="#cb7-76" tabindex="-1"></a><span class="co">#&gt; 74 residualsMX  7.007795e+00  0.746608061</span></span>
 <span id="cb7-77"><a href="#cb7-77" tabindex="-1"></a><span class="co">#&gt; 75 residualsYX  1.831448e+00  0.694328488</span></span>
 <span id="cb7-78"><a href="#cb7-78" tabindex="-1"></a><span class="co">#&gt; 76 residualsYM  2.568343e+00  0.557334388</span></span></code></pre></div>

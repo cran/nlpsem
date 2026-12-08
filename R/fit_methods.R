@@ -46,12 +46,16 @@
 #' \code{\link{ModelSummary}}, \code{\link{printTable}}
 #' @name fit-methods
 #' @examples
+#' # Show the OpenMx version advisory only once for these saved fits.
+#' source(system.file("examples", "saved-fit-warnings.R", package = "nlpsem"), local = TRUE)
 #' load(system.file("extdata", "getLGCM_examples.RData", package = "nlpsem"))
-#' print(Math_LGCM_BLS_r)
-#' head(coef(Math_LGCM_BLS_r))
-#' logLik(Math_LGCM_BLS_r)
+#' with_saved_fit(print(Math_LGCM_BLS_r))
+#' with_saved_fit(head(coef(Math_LGCM_BLS_r)))
+#' with_saved_fit(logLik(Math_LGCM_BLS_r))
 #' # The fit records its specification, so plotting takes only presentation choices:
-#' figure <- plot(Math_LGCM_BLS_r, xlab = "Month", outcome = "Mathematics", draw = FALSE)
+#' figure <- with_saved_fit(
+#'   plot(Math_LGCM_BLS_r, xlab = "Month", outcome = "Mathematics", draw = FALSE)
+#' )
 NULL
 
 #' @rdname fit-methods
@@ -136,7 +140,10 @@ plot.myMxOutput <- function(x, y, ..., xstarts = 0, xlab = "Time", outcome = NUL
   }
   required <- c("sub_Model", "y_var", "curveFun", "t_var", "records")
   if (!is.null(specification$sub_Model) && specification$sub_Model %in% c("TVC", "MGM")) required <- c(required, "y_model")
-  if (identical(specification$sub_Model, "MED")) required <- c(required, "m_var", "x_type", "x_var")
+  # The options are compared by value, as getFigure() compares them: a named string or a factor selects the
+  # same model there, so it has to select the same display names here.
+  mediation <- isTRUE(specification$sub_Model == "MED")
+  if (mediation) required <- c(required, "m_var", "x_type", "x_var")
   absent <- required[vapply(required, function(nm) is.null(specification[[nm]]), logical(1))]
   if (length(absent)){
     if (is.null(information)){
@@ -147,9 +154,9 @@ plot.myMxOutput <- function(x, y, ..., xstarts = 0, xlab = "Time", outcome = NUL
   }
   if (is.null(outcome)){
     outcome <- specification$y_var
-    if (identical(specification$sub_Model, "MED")){
+    if (mediation){
       outcome <- c(outcome, specification$m_var)
-      if (identical(specification$x_type, "longitudinal")) outcome <- c(outcome, specification$x_var)
+      if (isTRUE(specification$x_type == "longitudinal")) outcome <- c(outcome, specification$x_var)
     }
   }
   if (!is.character(outcome) || !length(outcome) || anyNA(outcome)){
