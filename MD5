@@ -1,6 +1,6 @@
-5907b4f5554854b4bb6646856a50c187 *DESCRIPTION
+ca860f0a2345a9167e4540bc94bd561d *DESCRIPTION
 32731c6c21380fca9baeb23e573dc629 *NAMESPACE
-acb37b8f214a8e4dd48c5343e2ab657b *NEWS.md
+de37e0b01ec516ade0cadef9a2167675 *NEWS.md
 a3b378f111ca9df8b661a75fe61aa9bd *R/ClassSpecific.output_helper.R
 432134c5cd49d0c48b4b3ce29fd48f7c *R/FitFig_helper.R
 075c0c0be46801a284eeed6713f5e378 *R/LCSM.mxModel_helper.R
@@ -63,7 +63,7 @@ f51ba7c8bc94d8cf1fd072b85c6e53ab *build/partial.rdb
 e2c92ea03c0a4eacdbc8b889ab3e50eb *inst/CITATION
 34eb2958021ace21255efb1bec69ac24 *inst/doc/fitted_model_workflow.R
 f88ace893d7c3f4eef6f15a67153f574 *inst/doc/fitted_model_workflow.Rmd
-3fd579fc5234c174c2307da644155047 *inst/doc/fitted_model_workflow.html
+d5d1811bf87c4c8d98110566ffc3ede4 *inst/doc/fitted_model_workflow.html
 eb829a7c2d9c48bf6ee9603cfa5115c2 *inst/doc/getLCSM_examples.R
 8678df612e7001ff4351ac4c1782cf89 *inst/doc/getLCSM_examples.Rmd
 082eb88e394ba8926cc28ac2b7751231 *inst/doc/getLCSM_examples.html
